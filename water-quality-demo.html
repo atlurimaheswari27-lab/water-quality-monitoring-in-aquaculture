@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water Quality Monitoring in Aquaculture</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--deep:#06364a;--ocean:#0b7fab;--teal:#0fa3a3;--soft:#d9f5e6;--ink:#10323f;--muted:#587582;--glass:rgba(255,255,255,.78)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Manrope,'Noto Sans Telugu',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#eef9fc,#e4f6ef 55%,#f7fcfd) fixed;line-height:1.55}
+a{color:var(--ocean)}
+h1,h2,h3{line-height:1.3;margin:.4em 0;color:var(--deep)}
+h3{font-size:1.02rem}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(100deg,var(--deep),#085a73);color:#fff;box-shadow:0 6px 20px #06364a33}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{color:#fff;text-decoration:none;font-weight:800;margin-right:auto}
+#langBtn,#menuBtn{background:#ffffff1f;color:#fff;border:1px solid #ffffff44;border-radius:10px;padding:7px 14px;font:inherit;cursor:pointer}
+#menuBtn{display:none}
+#bell{position:relative;font-size:1.4rem;text-decoration:none}
+#badge{position:absolute;top:-4px;right:-10px;background:#d63031;color:#fff;border-radius:20px;font-size:.68rem;padding:0 6px;font-weight:800}
+#nav{display:flex;flex-wrap:wrap;gap:2px;padding:0 10px 8px}
+#nav a{color:#d8f3f8;text-decoration:none;padding:5px 8px;border-radius:8px;font-size:.84rem;transition:.2s}
+#nav a:hover{background:#ffffff1c}
+#nav a.on{background:#fff;color:var(--deep);font-weight:800}
+#controls,main{max-width:1240px;margin:auto;padding:0 16px}
+#controls{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;padding-top:12px}
+select,input{font:inherit;border:1px solid #b6d3dc;border-radius:9px;padding:7px 9px;background:#fff;color:var(--ink);max-width:100%}
+main{padding-bottom:40px;min-height:70vh}
+main>*{animation:rise .45s ease both}
+main.still>*{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.grid{display:grid;gap:16px;margin:16px 0;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.g2{--n:2}.g3{--n:3}.g4{--n:4}.span2{grid-column:span 2}
+.card{background:var(--glass);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:18px;padding:18px;box-shadow:0 8px 26px #0b7fab17;transition:transform .2s,box-shadow .2s;min-width:0}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #0b7fab2b}
+article.card{margin-bottom:0}main>article.card{margin:16px 0}
+.center{text-align:center}
+.muted{color:var(--muted);font-size:.9rem}.tiny{font-size:.75rem}.strong{font-weight:800;font-size:1.1rem}
+.big{font-size:1.9rem;font-weight:800;color:var(--deep);line-height:1.35}
+.big small{font-size:.9rem;font-weight:600;color:var(--muted)}
+.ico{font-size:1.7rem;display:block}
+.btn{display:inline-block;border:2px solid transparent;border-radius:12px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;background:linear-gradient(120deg,var(--ocean),var(--teal));color:#fff;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.alt{background:#d9f5e6;color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--ocean);border-color:var(--ocean)}
+.btn.light{color:#fff;border-color:#fff}
+.btn.sm{padding:5px 11px;font-size:.85rem}
+:focus-visible{outline:3px solid #ffb142;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}
+.form label{display:flex;flex-direction:column;font-size:.85rem;gap:3px;min-width:140px}
+.banner{border-radius:12px;padding:9px 14px;font-weight:800;margin:14px 0;font-size:.9rem}
+.banner.demo{background:#fff1d6;color:#7a4a00;border:2px dashed #e0a030}
+.banner.live{background:var(--soft);color:#07603a;border:2px solid #12915a}
+.banner.down{background:#ffe3e3;color:#8f1d1d;border:2px solid #d63031}
+.notice{background:#e4f3fb;border-left:5px solid var(--ocean);border-radius:10px;padding:10px 14px;margin:12px 0}
+.pill{display:inline-block;border-radius:30px;padding:2px 11px;font-size:.8rem;font-weight:800}
+.pill.normal{background:#d9f5e6;color:#07603a}.pill.warning{background:#ffeccc;color:#8a4b00}.pill.critical{background:#ffdede;color:#a31616}.pill.offline{background:#e6ecef;color:#46575f}.pill.info{background:#dcf0fa;color:#075e80}
+.mon{border-top:5px solid #12915a}.mon.warning{border-top-color:#e07a00}.mon.critical{border-top-color:#d63031;animation:pulse 1.6s infinite}.mon.offline{border-top-color:#7b8a94}
+.mtop{display:flex;justify-content:space-between;align-items:center}
+.dot,.led{width:12px;height:12px;border-radius:50%;background:#12915a;display:inline-block}
+.warning .dot{background:#e07a00}.critical .dot{background:#d63031}.offline .dot,.led{background:#9aa9b1}.led.on{background:#12915a;box-shadow:0 0 0 4px #12915a33}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #d6303133}}
+.spark{width:100%;height:36px;margin:8px 0 4px;display:block}
+.ring{width:170px;max-width:100%}.ring circle{fill:none;stroke-width:11}.ring .track{stroke:#dcebf0}.ring .prog{transition:stroke-dashoffset 1s;stroke-linecap:round;animation:draw 1.2s ease}.still .ring .prog{animation:none}
+@keyframes draw{from{stroke-dashoffset:327}}
+.ring text{font-size:30px;font-weight:800;fill:var(--deep)}.ring text.small{font-size:11px;fill:var(--muted)}
+.chart{position:relative}.chart svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.chart text{font-size:11px;fill:var(--muted)}.chart .grid{stroke:#d5e6ec}.chart .band{fill:#12915a1c}.chart .cursor{stroke:var(--deep);stroke-dasharray:3 3}
+.tip{position:absolute;top:0;right:0;background:var(--deep);color:#fff;border-radius:9px;padding:6px 10px;font-size:.78rem;pointer-events:none}.tip b{filter:brightness(2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tabs button{border:1px solid #b6d3dc;background:#fff;border-radius:30px;padding:6px 16px;font:inherit;cursor:pointer;color:var(--ink)}.tabs button.on{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+dl{display:grid;grid-template-columns:minmax(90px,40%) 1fr;gap:5px 10px;font-size:.9rem;margin:10px 0}dt{color:var(--muted)}dd{margin:0}
+.scroll{overflow:auto}.scroll.tall{max-height:360px}
+table{border-collapse:collapse;width:100%;font-size:.86rem}th,td{padding:7px 9px;border-bottom:1px solid #dcebf0;text-align:left}th{position:sticky;top:0;background:#eaf6fa}
+td.warning{background:#ffeccc}td.critical{background:#ffdede}td input{width:84px}
+.reco{border-left:6px solid #12915a}.reco.warning{border-left-color:#e07a00}.reco.critical{border-left-color:#d63031}.act{font-weight:600}
+.alert{border-left:6px solid var(--ocean)}.alert.warning{border-left-color:#e07a00}.alert.critical{border-left-color:#d63031}.alert.weather{border-left-color:#6c5ce7}.alert.sensor{border-left-color:#7b8a94}.alert.isread{opacity:.72}
+.tag{font-size:.7rem;border:1px dashed #e0a030;border-radius:6px;padding:0 6px;color:#7a4a00}
+.mini{border-left:4px solid var(--ocean);padding-left:9px;font-size:.88rem}.mini.warning{border-color:#e07a00}.mini.critical{border-color:#d63031}
+.impact{list-style:none;padding:0}.impact li{padding:8px 11px;background:var(--soft);border-radius:10px;margin:6px 0}.impact li.warn{background:#ffeccc}
+.hero{position:relative;overflow:hidden;border-radius:26px;min-height:520px;margin-top:12px;background:linear-gradient(#0a4f73,#2ba3bd 55%,#bfeee6)}
+/* To use your own pond photo: .hero{background:url(../assets/pond.jpg) center/cover} .scene{display:none} */
+.scene{position:absolute;inset:auto 0 0 0;width:100%;height:78%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#052c3ee6,#052c3e80 50%,transparent 75%)}.htext{position:relative;z-index:2;color:#fff;padding:40px;max-width:720px}
+.htext h1{color:#fff;font-size:clamp(1.7rem,4.4vw,3rem);margin-top:0}.htext p{font-size:1.1rem}
+.fish{position:absolute;width:70px;z-index:1;left:-90px;animation:swim 18s linear infinite}
+.f1{bottom:60px}.f2{bottom:24px;width:46px;animation-duration:25s;animation-delay:-9s}.f3{bottom:100px;width:38px;animation-duration:31s;animation-delay:-20s}
+.fish path{transform-origin:center}
+.s1{bottom:42px;width:76px;animation-duration:23s;animation-delay:-4s}.s2{bottom:8px;width:58px;animation-duration:29s;animation-delay:-17s}
+@keyframes swim{from{transform:translateX(0) scaleX(-1)}to{transform:translateX(1380px) scaleX(-1)}}
+.bob{animation:bob 3.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(6px)}}
+.ripple{animation:bob 5s ease-in-out infinite}
+.final{background:linear-gradient(120deg,var(--deep),#0b7f8a,#1f8f66);color:#fff;border-radius:24px;padding:34px 20px;text-align:center;margin-top:24px}.final h2,.final h3{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.chips span{background:#ffffff22;border-radius:30px;padding:6px 14px}.chips.light{justify-content:flex-start}.chips.light span{background:var(--soft)}
+.arch{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.node{background:#fff;border:2px solid var(--teal);border-radius:16px;padding:12px;text-align:center;width:128px;min-height:104px;font-weight:600;font-size:.85rem;animation:rise .5s both}.node span{display:block;font-size:1.6rem}
+.arrow{color:var(--teal);font-size:1.4rem;animation:nudge 1.4s infinite}@keyframes nudge{50%{transform:translateX(5px)}}
+.flow{list-style:none;padding:0;max-width:780px;margin:20px auto}
+.fstep{position:relative;padding-bottom:30px}
+.fstep:not(:last-child)::after{content:"";position:absolute;left:35px;bottom:2px;height:28px;width:4px;background:repeating-linear-gradient(var(--teal) 0 6px,transparent 6px 11px);background-size:4px 22px;animation:flowdown .8s linear infinite}
+@keyframes flowdown{to{background-position:0 22px}}
+.fstep>button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #cfe6ec;border-radius:40px;padding:9px 14px;font:inherit;font-weight:800;color:var(--deep);cursor:pointer;transition:.25s}
+.fstep.on>button{border-color:var(--ocean);background:#e4f6fb;transform:scale(1.02)}.fstep.done>button{background:var(--soft)}
+.num{font-size:1.4rem;width:44px;height:44px;border-radius:50%;background:#e4f6fb;display:grid;place-items:center;flex:none}
+.fdetail{margin:8px 0 0 28px}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:12px}.branch{border-radius:12px;padding:12px;border:2px solid transparent}.branch.ok{background:var(--soft)}.branch.bad{background:#ffe6e0}.branch.cur{border-color:var(--deep);box-shadow:0 0 0 3px #06364a22}.branch ul{padding-left:18px}
+.sart{width:100%;height:120px;border-radius:12px;background:#f2fafc}
+.wnow{display:flex;flex-wrap:wrap;gap:34px;align-items:center}.wicon{font-size:3.6rem;animation:bob 3s infinite}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:8px 0}.strip>div{flex:none;min-width:92px;background:var(--glass);border-radius:14px;padding:10px;text-align:center;display:flex;flex-direction:column}.strip span{font-size:1.5rem}
+.loader{width:46px;height:46px;border:5px solid #cfe6ec;border-top-color:var(--ocean);border-radius:50%;margin:60px auto;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#toasts{position:fixed;right:14px;bottom:14px;z-index:30;display:flex;flex-direction:column;gap:8px;max-width:min(340px,calc(100vw - 28px));pointer-events:none}
+.toast{background:var(--deep);color:#fff;border-radius:12px;padding:11px 14px;border-left:6px solid #e07a00;animation:rise .3s;font-size:.88rem}.toast.critical{border-left-color:#ff5b5b}
+footer{text-align:center;padding:24px 16px;background:var(--deep);color:#d8f3f8}
+@media(max-width:1000px){.g4{--n:2}.g3{--n:2}}
+@media(max-width:760px){
+ .logo{font-size:.85rem}
+ .top{position:static}
+ #nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}#nav a{background:#ffffff14;text-align:center;display:flex;align-items:center;justify-content:center;padding:6px 4px;line-height:1.3}#nav a.on{background:#fff}
+ .g2,.g3{--n:1}.g4{--n:2}.span2{grid-column:auto}
+ .htext{padding:22px}.hero::before{background:linear-gradient(#052c3ee6,#052c3e99 65%,transparent)}.hero{min-height:620px}.scene{height:40%}
+ .branches{grid-template-columns:1fr}.arch{flex-direction:column}.arrow{transform:rotate(90deg);animation:none}.node{width:100%;min-height:0}
+ .bar{gap:8px;padding:10px}
+}
+@media(max-width:480px){.g4{--n:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <button id="menuBtn" data-act="menu">☰</button>
+    <a class="logo" href="#home">🌊 <span id="brand"></span></a>
+    <button id="langBtn" data-act="lang"></button>
+    <a id="bell" href="#alerts">🔔<span id="badge" hidden></span></a>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<div id="controls"></div>
+<main id="main"><div class="loader"></div></main>
+<footer id="foot"></footer>
+<div id="toasts" aria-live="polite"></div>
+<script>/* All visible text. Each entry: key: [English, Telugu] */
+const T = {
+title:["Water Quality Monitoring in Aquaculture","ఆక్వాకల్చర్‌లో నీటి నాణ్యత పర్యవేక్షణ"],
+brand:["Water Quality Monitoring","నీటి నాణ్యత పర్యవేక్షణ"],
+hero_h:["WATER QUALITY MONITORING IN AQUACULTURE","ఆక్వాకల్చర్‌లో నీటి నాణ్యత పర్యవేక్షణ"],
+hero_s:["AI-Powered Smart Pond Monitoring, Early Risk Detection and Intelligent Recommendations.","AI ఆధారిత స్మార్ట్ చెరువు పర్యవేక్షణ, ముందస్తు ప్రమాద గుర్తింపు, తెలివైన సూచనలు."],
+b_explore:["Explore System","వ్యవస్థను తెలుసుకోండి"], b_live:["View Live Monitoring","ప్రత్యక్ష పర్యవేక్షణ చూడండి"], b_ai:["Get AI Analysis","AI విశ్లేషణ పొందండి"],
+n_home:["Home","హోమ్"], n_about:["About System","వ్యవస్థ గురించి"], n_how:["How It Works","ఎలా పనిచేస్తుంది"], n_sensors:["IoT Sensors","IoT సెన్సార్లు"], n_ai:["AI Analysis","AI విశ్లేషణ"], n_weather:["Weather Monitoring","వాతావరణ పర్యవేక్షణ"], n_alerts:["Alerts & Notifications","హెచ్చరికలు"], n_reco:["Smart Recommendations","స్మార్ట్ సూచనలు"], n_history:["Monitoring History","పర్యవేక్షణ చరిత్ర"], n_dashboard:["Dashboard","డాష్‌బోర్డ్"],
+menu:["Menu","మెనూ"], pond:["Pond","చెరువు"], pondN:["Pond {n}","చెరువు {n}"], scenario:["Demo scenario","డెమో పరిస్థితి"],
+demo_badge:["DEMO MODE · Simulated data, not real sensor readings","డెమో మోడ్ · ఇవి నమూనా విలువలు, నిజమైన సెన్సార్ రీడింగ్‌లు కావు"],
+live_badge:["LIVE · Readings from your sensors via {src}","ప్రత్యక్షం · {src} ద్వారా మీ సెన్సార్ల రీడింగ్‌లు"],
+live_down:["LIVE MODE · No fresh data from {src}. Values shown may be old or missing.","లైవ్ మోడ్ · {src} నుండి కొత్త డేటా లేదు. చూపిన విలువలు పాతవి కావచ్చు లేదా ఉండకపోవచ్చు."],
+p_do:["Dissolved Oxygen (DO)","నీటిలో కరిగిన ఆక్సిజన్ (DO)"], p_temp:["Water Temperature","నీటి ఉష్ణోగ్రత"], p_ph:["pH Level","pH స్థాయి"], p_turb:["Turbidity","నీటి మసకదనం (Turbidity)"], p_nh3:["Ammonia","అమ్మోనియా"], p_cl:["Chlorine","క్లోరిన్"], p_level:["Water Level","నీటి మట్టం"], p_monitor:["Pond Monitor","చెరువు మానిటర్"], p_score:["Pond Health Score","చెరువు ఆరోగ్య స్కోరు"],
+s_ph:["pH Sensor","pH సెన్సార్"], s_temp:["Temperature Sensor","ఉష్ణోగ్రత సెన్సార్"], s_do:["Dissolved Oxygen Sensor","ఆక్సిజన్ (DO) సెన్సార్"], s_turb:["Turbidity Sensor","టర్బిడిటీ సెన్సార్"], s_nh3:["Ammonia Sensor","అమ్మోనియా సెన్సార్"], s_cl:["Chlorine Sensor","క్లోరిన్ సెన్సార్"], s_level:["Water Level Sensor","నీటి మట్టం సెన్సార్"],
+d_ph:["Shows how acidic or alkaline the water is.","నీరు ఆమ్ల గుణమా, క్షార గుణమా అని చెబుతుంది."],
+d_temp:["A waterproof probe measures the temperature of the pond water itself.","నీటిలో ఉంచే ప్రోబ్ చెరువు నీటి ఉష్ణోగ్రతను కొలుస్తుంది."],
+d_do:["Measures the oxygen available for fish to breathe.","చేపలు శ్వాసించడానికి నీటిలో ఉన్న ఆక్సిజన్‌ను కొలుస్తుంది."],
+d_turb:["Measures how cloudy the water is.","నీరు ఎంత మసకగా ఉందో కొలుస్తుంది."],
+d_nh3:["Tracks ammonia from fish waste and leftover feed. Limits here assume un-ionised NH₃.","చేపల వ్యర్థాలు, మిగిలిన మేత నుండి వచ్చే అమ్మోనియాను గమనిస్తుంది. ఇక్కడి పరిమితులు అన్-అయనైజ్డ్ NH₃ కోసం."],
+d_cl:["Detects chlorine, which harms fish even in very small amounts.","చాలా తక్కువ మోతాదులో కూడా చేపలకు హాని చేసే క్లోరిన్‌ను గుర్తిస్తుంది."],
+d_level:["Measures water depth as a percentage of your target level.","మీరు నిర్ణయించిన మట్టంతో పోల్చి నీటి లోతును శాతంలో కొలుస్తుంది."],
+normal:["Normal","సాధారణం"], warning:["Warning","జాగ్రత్త"], critical:["Critical","ప్రమాదం"], offline:["No data","డేటా లేదు"], info:["Information","సమాచారం"],
+healthy:["Healthy Pond","ఆరోగ్యకరమైన చెరువు"], attention:["Needs Attention","శ్రద్ధ అవసరం"], crit_cond:["Critical Condition","ప్రమాదకర స్థితి"], unknown:["Not enough data","తగిన డేటా లేదు"],
+updated:["Updated","నవీకరణ"], range:["Normal range","సాధారణ పరిధి"], reading:["Current reading","ప్రస్తుత రీడింగ్"], unit:["Unit","కొలమానం"], working:["Working status","పనితీరు"], connection:["Connection","అనుసంధానం"],
+simulated:["Simulated","నమూనా (సిమ్యులేటెడ్)"], real:["Real sensor","నిజమైన సెన్సార్"], connected:["Connected","అనుసంధానమైంది"], disconnected:["Disconnected","అనుసంధానం లేదు"], ok:["Working","పనిచేస్తోంది"], not_working:["Not reporting","సమాచారం రావడం లేదు"],
+device:["ESP32 / Arduino","ESP32 / Arduino"], cloud:["Cloud platform","క్లౌడ్ వేదిక"], last_sync:["Last data sync","చివరి డేటా సమకాలీకరణ"], source:["Data source","డేటా మూలం"], demo_not_conn:["Not connected (demo)","అనుసంధానం లేదు (డెమో)"], never:["Never","ఇంకా లేదు"],
+src_demo:["Demo simulator","డెమో సిమ్యులేటర్"], src_ts:["ThingSpeak","ThingSpeak"], src_fb:["Firebase Realtime Database","Firebase Realtime Database"], src_api:["Backend server","బ్యాకెండ్ సర్వర్"],
+conn_h:["Connect real sensors","నిజమైన సెన్సార్లను అనుసంధానించండి"], conn_p:["Choose where your ESP32 sends data. Demo and real data are stored separately and never mixed.","మీ ESP32 డేటా ఎక్కడికి పంపుతుందో ఎంచుకోండి. డెమో డేటా, నిజమైన డేటా విడిగా ఉంటాయి; ఎప్పుడూ కలవవు."],
+ch_id:["Channel ID","ఛానల్ ID"], read_key:["Read API key (private channels)","Read API కీ (ప్రైవేట్ ఛానల్)"], db_url:["Database URL","డేటాబేస్ URL"], db_path:["Data path","డేటా పాత్"], api_url:["Server address","సర్వర్ చిరునామా"], save_connect:["Save and connect","సేవ్ చేసి అనుసంధానించండి"], saved:["Saved","సేవ్ అయింది"], pond_note:["In live mode, the connected device supplies one pond.","లైవ్ మోడ్‌లో అనుసంధానమైన పరికరం ఒక చెరువు డేటాను మాత్రమే ఇస్తుంది."],
+sc_normal:["Normal day","సాధారణ రోజు"], sc_lowdo:["Low oxygen","తక్కువ ఆక్సిజన్"], sc_heat:["High water temperature","నీటి వేడి పెరుగుదల"], sc_ph:["High pH","ఎక్కువ pH"], sc_lowph:["Low pH","తక్కువ pH"], sc_nh3:["High ammonia","ఎక్కువ అమ్మోనియా"], sc_turb:["High turbidity","ఎక్కువ మసకదనం"], sc_level:["Low water level","తక్కువ నీటి మట్టం"], sc_cl:["Chlorine detected","క్లోరిన్ గుర్తింపు"], sc_rain:["Heavy rain forecast","భారీ వర్ష సూచన"], sc_disc:["Sensor disconnected","సెన్సార్ డిస్‌కనెక్ట్"],
+trend24:["Last 24 hours","గత 24 గంటలు"], daily:["Daily","రోజువారీ"], weekly:["Weekly","వారపు"], monthly:["Monthly","నెలవారీ"], trends:["trend","మార్పు"], nodata:["No data to show","చూపడానికి డేటా లేదు"], time:["Time","సమయం"], value:["Value","విలువ"], average:["Average","సగటు"], minimum:["Minimum","కనిష్టం"], maximum:["Maximum","గరిష్టం"], safe_band:["Shaded area = configured safe range","రంగు ప్రాంతం = నిర్ణయించిన సురక్షిత పరిధి"],
+dash_p:["All pond readings in one place.","చెరువు రీడింగ్‌లన్నీ ఒకే చోట."], overall:["Overall status","మొత్తం స్థితి"], top_actions:["What to do now","ఇప్పుడు ఏం చేయాలి"], all_ok:["Water quality is normal. Keep monitoring.","నీటి నాణ్యత సాధారణంగా ఉంది. పర్యవేక్షణ కొనసాగించండి."], view_all:["View all","అన్నీ చూడండి"], recent_alerts:["Recent alerts","ఇటీవలి హెచ్చరికలు"], test_h:["Add a manual water test","చేతితో చేసిన నీటి పరీక్ష నమోదు"], test_p:["Check your own pH and temperature values. This is not added to sensor history.","మీరు కొలిచిన pH, ఉష్ణోగ్రత విలువలను పరీక్షించండి. ఇది సెన్సార్ చరిత్రలో చేరదు."], check:["Check","పరీక్షించండి"],
+sense_p:["Seven sensors watch the pond. Each card shows its reading, range and connection.","ఏడు సెన్సార్లు చెరువును గమనిస్తాయి. ప్రతి కార్డులో రీడింగ్, పరిధి, అనుసంధానం కనిపిస్తాయి."],
+ai_p:["How healthy the pond is, what looks unusual, and what may happen next.","చెరువు ఎంత ఆరోగ్యంగా ఉంది, ఏది అసాధారణంగా ఉంది, తరువాత ఏం జరగవచ్చు."],
+rule_label:["Analysis method: transparent rules and straight-line trend projection. No trained AI model is connected, so these are not AI model predictions.","విశ్లేషణ విధానం: స్పష్టమైన నియమాలు, సరళరేఖ ధోరణి అంచనా. శిక్షణ పొందిన AI మోడల్ అనుసంధానం లేదు, కాబట్టి ఇవి AI మోడల్ అంచనాలు కావు."],
+wq:["Water-quality analysis","నీటి నాణ్యత విశ్లేషణ"], abn:["Abnormality detection","అసాధారణతల గుర్తింపు"], none_abn:["No abnormal readings right now.","ప్రస్తుతం అసాధారణ రీడింగ్‌లు లేవు."], pattern:["Historical pattern (24 h compared with previous 7 days)","చరిత్ర ధోరణి (గత 7 రోజులతో 24 గంటల పోలిక)"], pred:["Risk projection (next 6 hours)","ప్రమాద అంచనా (తరువాతి 6 గంటలు)"], pred_none:["No parameter is on course to leave its safe range, based on the recent trend.","ఇటీవలి ధోరణి ప్రకారం ఏ విలువా సురక్షిత పరిధి దాటే సూచన లేదు."], pred_item:["{p} may cross its safe limit in about {h} h if the trend continues.","ఇదే ధోరణి కొనసాగితే సుమారు {h} గంటల్లో {p} సురక్షిత పరిమితి దాటవచ్చు."], score_how:["How the score works: starts at 100; each warning takes away 12, each critical reading 30 (oxygen and ammonia count extra), and each missing sensor 5.","స్కోరు లెక్క: 100 నుండి మొదలు; ప్రతి జాగ్రత్తకు 12, ప్రతి ప్రమాద రీడింగ్‌కు 30 తగ్గుతాయి (ఆక్సిజన్, అమ్మోనియాకు ఎక్కువ), లేని ప్రతి సెన్సార్‌కు 5."], higher:["higher","ఎక్కువ"], lower:["lower","తక్కువ"], steady:["steady","స్థిరం"], wimpact:["Weather impact","వాతావరణ ప్రభావం"], recos:["Recommendations","సూచనలు"],
+anom_h:["Machine-learning anomaly check","మెషిన్ లెర్నింగ్ అసాధారణత పరీక్ష"], anom_off:["Not connected. Choose the Backend server data source to run an Isolation Forest on your pond's own history.","అనుసంధానం లేదు. మీ చెరువు చరిత్రపై Isolation Forest నడపడానికి బ్యాకెండ్ సర్వర్ డేటా మూలాన్ని ఎంచుకోండి."], anom_yes:["Isolation Forest: the latest reading looks unusual compared with this pond's history.","Isolation Forest: ఈ చెరువు చరిత్రతో పోలిస్తే తాజా రీడింగ్ అసాధారణంగా ఉంది."], anom_no:["Isolation Forest: the latest reading looks usual for this pond.","Isolation Forest: తాజా రీడింగ్ ఈ చెరువుకు సాధారణంగానే ఉంది."], anom_more:["Needs at least 50 stored readings.","కనీసం 50 నిల్వ రీడింగ్‌లు అవసరం."],
+w_p:["Weather for your pond location, combined with pond readings. Air temperature is not water temperature.","మీ చెరువు ప్రాంత వాతావరణం, చెరువు రీడింగ్‌లతో కలిపి. గాలి ఉష్ణోగ్రత నీటి ఉష్ణోగ్రత కాదు."], search_ph:["Village or town name","గ్రామం లేదా పట్టణం పేరు (ఇంగ్లీష్‌లో)"], search:["Search","వెతకండి"], my_loc:["Use my location","నా ప్రాంతం వాడండి"], loc_fail:["Location not found.","ప్రాంతం కనబడలేదు."], w_live:["Live forecast from Open-Meteo","Open-Meteo నుండి ప్రత్యక్ష వాతావరణ సమాచారం"], w_demo:["DEMO MODE · Sample weather, not a real forecast","డెమో మోడ్ · నమూనా వాతావరణం, నిజమైన సూచన కాదు"], w_loading:["Loading weather…","వాతావరణం లోడ్ అవుతోంది…"], refresh:["Refresh","రిఫ్రెష్"],
+air:["Air temperature","గాలి ఉష్ణోగ్రత"], humidity:["Humidity","తేమ"], rain:["Rainfall","వర్షపాతం"], rain24:["Rain, next 24 h","తరువాతి 24 గం. వర్షం"], wind:["Wind speed","గాలి వేగం"], cloudc:["Cloud cover","మేఘావృతం"], sunrise:["Sunrise","సూర్యోదయం"], sunset:["Sunset","సూర్యాస్తమయం"], next24:["Next 24 hours","తరువాతి 24 గంటలు"], forecast:["7-day forecast","7 రోజుల సూచన"], cur_w:["Current weather","ప్రస్తుత వాతావరణం"], water_now:["Pond water (sensor)","చెరువు నీరు (సెన్సార్)"],
+wc_clear:["Clear","నిర్మలం"], wc_cloud:["Cloudy","మేఘావృతం"], wc_fog:["Fog","పొగమంచు"], wc_rain:["Rain","వర్షం"], wc_storm:["Thunderstorm","ఉరుములతో వర్షం"], wc_snow:["Snow","మంచు"],
+wi_hot:["High air temperature: check pond water temperature and dissolved oxygen.","గాలి వేడి ఎక్కువ: చెరువు నీటి ఉష్ణోగ్రత, ఆక్సిజన్ తనిఖీ చేయండి."], wi_rain:["Rain expected: monitor water level, pH and temperature.","వర్ష సూచన: నీటి మట్టం, pH, ఉష్ణోగ్రత గమనించండి."], wi_heavy:["Heavy rainfall expected: do extra water-quality checks and inspect bunds and outlets.","భారీ వర్ష సూచన: అదనంగా నీటి పరీక్షలు చేసి, గట్లు, తూములు పరిశీలించండి."], wi_humid:["Hot and cloudy: oxygen can fall. Check DO and watch for fish gasping at the surface.","వేడి, మేఘావృతం: ఆక్సిజన్ తగ్గవచ్చు. DO పరీక్షించి, చేపలు పైకి వచ్చి నోరు తెరుస్తున్నాయా చూడండి."], wi_swing:["Large temperature change in the next 24 h: temperature variation warning. Watch fish and feeding.","తరువాతి 24 గంటల్లో ఉష్ణోగ్రతలో పెద్ద మార్పు: జాగ్రత్త. చేపలను, మేత తినడాన్ని గమనించండి."], wi_none:["No weather risk detected for the next 24 hours.","తరువాతి 24 గంటల్లో వాతావరణ ప్రమాదం కనబడలేదు."],
+al_p:["Alerts are created when a reading crosses your limits.","రీడింగ్ మీ పరిమితి దాటినప్పుడు హెచ్చరిక వస్తుంది."], all:["All","అన్నీ"], weather:["Weather","వాతావరణం"], sensor:["Sensor","సెన్సార్"], mark_read:["Mark as read","చదివినట్లు గుర్తించండి"], read:["Read","చదివారు"], mark_all:["Mark all as read","అన్నీ చదివినట్లు గుర్తించండి"], clear_hist:["Clear history","చరిత్ర తొలగించండి"], confirm_clear:["Delete all alert history for this mode?","ఈ మోడ్ హెచ్చరిక చరిత్ర మొత్తం తొలగించాలా?"], no_alerts:["No alerts here.","ఇక్కడ హెచ్చరికలు లేవు."], active:["Active and unread","చదవనివి"], history:["Alert History","హెచ్చరికల చరిత్ర"], param:["Parameter","అంశం"], detected:["Detected value","గుర్తించిన విలువ"], severity:["Severity","తీవ్రత"], action:["Recommended action","చేయవలసిన పని"], datetime:["Date and time","తేదీ, సమయం"], sms:["Send by SMS","SMS పంపండి"], email:["Send by email","ఈమెయిల్ పంపండి"], notify_on:["Turn on phone/browser notifications","ఫోన్/బ్రౌజర్ నోటిఫికేషన్లు ఆన్ చేయండి"], notify_ok:["Notifications are on while this page is open","ఈ పేజీ తెరిచి ఉన్నప్పుడు నోటిఫికేషన్లు వస్తాయి"], notify_no:["Notifications are not available or were blocked","నోటిఫికేషన్లు అందుబాటులో లేవు లేదా నిరోధించబడ్డాయి"], notify_note:["SMS and email buttons open your own phone or mail app. Automatic SMS and email need the backend server with Twilio and email settings.","SMS, ఈమెయిల్ బటన్లు మీ ఫోన్ లేదా మెయిల్ యాప్‌ను తెరుస్తాయి. ఆటోమేటిక్ SMS, ఈమెయిల్ కోసం Twilio, ఈమెయిల్ సెట్టింగ్‌లతో బ్యాకెండ్ సర్వర్ అవసరం."],
+th_h:["Notification thresholds","హెచ్చరిక పరిమితులు"], th_p:["Starting values only. Set limits for your fish or shrimp species with expert advice. Blank means no limit.","ఇవి ప్రారంభ విలువలు మాత్రమే. నిపుణుల సలహాతో మీ చేప లేదా రొయ్య జాతికి తగిన పరిమితులు పెట్టండి. ఖాళీ అంటే పరిమితి లేదు."], cl_low:["Critical below","ప్రమాదం (కంటే తక్కువ)"], w_low:["Warning below","జాగ్రత్త (కంటే తక్కువ)"], w_high:["Warning above","జాగ్రత్త (కంటే ఎక్కువ)"], cl_high:["Critical above","ప్రమాదం (కంటే ఎక్కువ)"], save:["Save limits","పరిమితులు సేవ్ చేయండి"], reset:["Reset defaults","మొదటి విలువలకు మార్చండి"], th_bad:["Limits must increase from left to right.","పరిమితులు ఎడమ నుండి కుడికి పెరగాలి."],
+a_crit_low:["Critical: {p} is below the configured safe range.","ప్రమాదం: {p} సురక్షిత పరిధి కంటే చాలా తక్కువగా ఉంది."], a_crit_high:["Critical: {p} is above the configured safe range.","ప్రమాదం: {p} సురక్షిత పరిధి కంటే చాలా ఎక్కువగా ఉంది."], a_warn_low:["Warning: {p} is low and needs attention.","జాగ్రత్త: {p} తక్కువగా ఉంది, శ్రద్ధ అవసరం."], a_warn_high:["Warning: {p} is high and needs attention.","జాగ్రత్త: {p} ఎక్కువగా ఉంది, శ్రద్ధ అవసరం."], a_sensor:["Sensor disconnected: {p} is not reporting.","సెన్సార్ డిస్‌కనెక్ట్: {p} నుండి సమాచారం రావడం లేదు."], a_trend:["Warning: Pond temperature is increasing.","జాగ్రత్త: చెరువు నీటి ఉష్ణోగ్రత పెరుగుతోంది."], a_sudden:["Warning: Sudden water temperature change.","జాగ్రత్త: నీటి ఉష్ణోగ్రతలో ఆకస్మిక మార్పు."], a_normal:["{p} is back to normal.","{p} మళ్లీ సాధారణ స్థితికి వచ్చింది."], a_weather:["Weather Alert","వాతావరణ హెచ్చరిక"],
+rc_p:["Actions based on current readings, recent history and the weather forecast.","ప్రస్తుత రీడింగ్‌లు, ఇటీవలి చరిత్ర, వాతావరణ సూచన ఆధారంగా చేయవలసిన పనులు."], c_now:["Immediate Action","తక్షణ చర్య"], c_prev:["Preventive Action","ముందు జాగ్రత్త"], c_routine:["Routine Monitoring","నిత్య పర్యవేక్షణ"], r_problem:["Problem detected","గుర్తించిన సమస్య"], r_reason:["Possible reason","సాధ్యమైన కారణం"], r_risk:["Risk level","ప్రమాద స్థాయి"], r_priority:["Priority","ప్రాధాన్యత"], r_benefit:["Expected benefit","ఆశించే ప్రయోజనం"], r_farmer:["Farmer action required","రైతు చర్య అవసరమా"], yes:["Yes","అవును"], no:["No","కాదు"], high:["High","అధికం"], medium:["Medium","మధ్యస్థం"], low:["Low","తక్కువ"], none_cat:["Nothing in this group right now.","ఈ విభాగంలో ప్రస్తుతం ఏమీ లేదు."],
+safety:["Do not add chemicals or lime, or exchange water, before confirming with a water test and asking an aquaculture expert about your species and pond.","నీటి పరీక్షతో నిర్ధారించి, మీ జాతి, చెరువు గురించి ఆక్వా నిపుణుడిని అడగకముందు రసాయనాలు, సున్నం వేయవద్దు, నీరు మార్చవద్దు."],
+hi_p:["Past readings, alerts and sensor connections.","గత రీడింగ్‌లు, హెచ్చరికలు, సెన్సార్ అనుసంధాన వివరాలు."], from:["From date","ప్రారంభ తేదీ"], to:["To date","చివరి తేదీ"], csv:["Download CSV report","CSV నివేదిక డౌన్‌లోడ్"], records:["Date-wise records","తేదీ వారీ రికార్డులు"], showing:["Showing latest {n} of {t} records. CSV contains all.","{t} రికార్డుల్లో తాజా {n} చూపబడుతున్నాయి. CSVలో అన్నీ ఉంటాయి."], compare:["Compare two days","రెండు రోజుల పోలిక"], day_a:["Day A","రోజు A"], day_b:["Day B","రోజు B"], conn_hist:["Sensor connectivity history (last 7 days)","సెన్సార్ అనుసంధాన చరిత్ర (గత 7 రోజులు)"], uptime:["Reporting","సమాచారం అందిన శాతం"], gaps:["Gaps","అంతరాయాలు"], date:["Date","తేదీ"], prev_alerts:["Previous alerts","పాత హెచ్చరికలు"],
+how_p:["The journey from sensor to better harvest. Press a step to see details, or play the whole flow.","సెన్సార్ నుండి మంచి దిగుబడి వరకు ప్రయాణం. వివరాలకు దశను నొక్కండి లేదా మొత్తం క్రమాన్ని చూడండి."], play:["Play workflow","క్రమాన్ని చూపండి"], stop:["Stop","ఆపండి"], step:["Step","దశ"], now_status:["Current decision","ప్రస్తుత నిర్ణయం"], br_ok:["NORMAL","సాధారణం"], br_bad:["ABNORMAL","అసాధారణం"],
+st1:["Start: system initialization","ప్రారంభం: వ్యవస్థ సిద్ధం చేయడం"], st1d:["Initialize the system|Connect the sensors|Check cloud connectivity|Start continuous monitoring","వ్యవస్థను ప్రారంభించడం|సెన్సార్లను అనుసంధానించడం|క్లౌడ్ కనెక్షన్ తనిఖీ|నిరంతర పర్యవేక్షణ మొదలు"],
+st2:["IoT sensor monitoring","IoT సెన్సార్ పర్యవేక్షణ"], st2d:["Collect pH and temperature|Collect dissolved oxygen and turbidity|Collect ammonia|Collect water level and chlorine","pH, ఉష్ణోగ్రత సేకరణ|ఆక్సిజన్, మసకదనం సేకరణ|అమ్మోనియా సేకరణ|నీటి మట్టం, క్లోరిన్ సేకరణ"],
+st3:["Data processing","డేటా ప్రాసెసింగ్"], st3d:["ESP32 / Arduino collects readings|Process and validate them|Find missing or abnormal values|Prepare data for the cloud","ESP32 / Arduino రీడింగ్‌లు సేకరిస్తుంది|వాటిని పరిశీలించి నిర్ధారిస్తుంది|లేని లేదా అసాధారణ విలువలను గుర్తిస్తుంది|క్లౌడ్‌కు పంపడానికి సిద్ధం చేస్తుంది"],
+st4:["Cloud platform","క్లౌడ్ వేదిక"], st4d:["Store and manage readings|Use Firebase / ThingSpeak|Keep historical readings|Retrieve previous records","రీడింగ్‌ల నిల్వ, నిర్వహణ|Firebase / ThingSpeak వాడకం|చరిత్ర భద్రపరచడం|పాత రికార్డులు తిరిగి పొందడం"],
+st5:["AI analysis","AI విశ్లేషణ"], st5d:["Analyze water-quality data|Detect abnormal conditions|Identify and project possible risks|Calculate the pond health score","నీటి నాణ్యత డేటా విశ్లేషణ|అసాధారణ పరిస్థితుల గుర్తింపు|ప్రమాదాల గుర్తింపు, అంచనా|చెరువు ఆరోగ్య స్కోరు లెక్కింపు"],
+st6:["Decision: normal or abnormal?","నిర్ణయం: సాధారణమా, అసాధారణమా?"], st6ok:["Show “Water Quality Normal”|Continue monitoring|Update dashboard","“నీటి నాణ్యత సాధారణం” చూపడం|పర్యవేక్షణ కొనసాగింపు|డాష్‌బోర్డ్ నవీకరణ"], st6bad:["Identify the abnormal parameter|Raise an immediate alert|Show severity|Notify the farmer","అసాధారణ అంశం గుర్తింపు|వెంటనే హెచ్చరిక|తీవ్రత చూపడం|రైతుకు సమాచారం"],
+st7:["Alerts","హెచ్చరికలు"], st7d:["Notify through the website|SMS, email and mobile via integrations|Show time, parameter and severity|Keep alert history","వెబ్‌సైట్‌లో సమాచారం|అనుసంధానంతో SMS, ఈమెయిల్, మొబైల్ సందేశాలు|సమయం, అంశం, తీవ్రత చూపడం|హెచ్చరికల చరిత్ర"],
+st8:["Smart recommendations","స్మార్ట్ సూచనలు"], st8d:["Use abnormal readings and weather|Give clear corrective actions","అసాధారణ రీడింగ్‌లు, వాతావరణం ఆధారంగా|స్పష్టమైన పరిష్కార చర్యలు"],
+st9:["Improved aquaculture","మెరుగైన ఆక్వాకల్చర్"], st9d:["Healthy fish|Better productivity|Improved water quality|Lower risk of fish death|Better profit for farmers","ఆరోగ్యకరమైన చేపలు|ఎక్కువ దిగుబడి|మెరుగైన నీటి నాణ్యత|చేపల మరణ ప్రమాదం తగ్గుదల|రైతులకు ఎక్కువ లాభం"],
+ab_p:["A simple explanation of the system and why it helps fish farmers.","వ్యవస్థ గురించి, చేపల రైతులకు అది ఎలా సహాయపడుతుందో సులభ వివరణ."],
+ab1:["What is water quality monitoring in aquaculture?","ఆక్వాకల్చర్‌లో నీటి నాణ్యత పర్యవేక్షణ అంటే ఏమిటి?"], ab1d:["Regularly measuring the pond water that fish and shrimp live in, so changes are seen early.","చేపలు, రొయ్యలు జీవించే చెరువు నీటిని క్రమంగా కొలవడం ద్వారా మార్పులను ముందే గుర్తించడం."],
+ab2:["Why water quality matters","నీటి నాణ్యత ఎందుకు ముఖ్యం"], ab2d:["Oxygen, temperature, pH and ammonia affect breathing, feeding, growth and disease.","ఆక్సిజన్, ఉష్ణోగ్రత, pH, అమ్మోనియా చేపల శ్వాస, మేత, పెరుగుదల, వ్యాధులపై ప్రభావం చూపుతాయి."],
+ab3:["Problems fish farmers face","రైతులు ఎదుర్కొనే సమస్యలు"], ab3d:["Sudden oxygen drops at night, weather shocks, slow manual testing and losses noticed too late.","రాత్రి వేళ ఆక్సిజన్ అకస్మాత్తుగా తగ్గడం, వాతావరణ మార్పులు, ఆలస్యమయ్యే పరీక్షలు, నష్టం ఆలస్యంగా తెలియడం."],
+ab4:["How IoT sensors help","IoT సెన్సార్లు ఎలా సహాయపడతాయి"], ab4d:["Sensors measure day and night and send readings to your phone.","సెన్సార్లు రాత్రింబవళ్లు కొలిచి రీడింగ్‌లను మీ ఫోన్‌కు పంపుతాయి."],
+ab5:["How AI helps","AI ఎలా సహాయపడుతుంది"], ab5d:["Software compares readings with limits and history to find unusual patterns. A trained model can be added once real pond data is collected.","సాఫ్ట్‌వేర్ రీడింగ్‌లను పరిమితులు, చరిత్రతో పోల్చి అసాధారణతలను కనుగొంటుంది. నిజమైన చెరువు డేటా సేకరించాక శిక్షణ పొందిన మోడల్‌ను చేర్చవచ్చు."],
+ab6:["Benefits of early alerts","ముందస్తు హెచ్చరికల ప్రయోజనాలు"], ab6d:["You get time to check and act before fish are stressed.","చేపలు ఒత్తిడికి గురికాకముందే పరిశీలించి చర్య తీసుకునే సమయం దొరుకుతుంది."],
+ab7:["How smart recommendations help","స్మార్ట్ సూచనలు ఎలా సహాయపడతాయి"], ab7d:["Each alert comes with a plain next step, its priority and the expected benefit.","ప్రతి హెచ్చరికతో తరువాత చేయవలసిన పని, ప్రాధాన్యత, ప్రయోజనం సులభ భాషలో వస్తాయి."],
+arch:["System architecture","వ్యవస్థ నిర్మాణం"], arch_n:["IoT Sensors|ESP32 / Arduino|Data Processing|Cloud Platform|AI Analysis|Alerts|Smart Recommendations|Improved Aquaculture","IoT సెన్సార్లు|ESP32 / Arduino|డేటా ప్రాసెసింగ్|క్లౌడ్ వేదిక|AI విశ్లేషణ|హెచ్చరికలు|స్మార్ట్ సూచనలు|మెరుగైన ఆక్వాకల్చర్"],
+final_h:["SMART AQUACULTURE – HEALTHY WATER, HEALTHY FISH, BETTER FARMING","స్మార్ట్ ఆక్వాకల్చర్ – ఆరోగ్యకర నీరు, ఆరోగ్యకర చేపలు, మెరుగైన సాగు"], tagline:["Monitor Smartly. Detect Early. Act Intelligently.","తెలివిగా గమనించండి. ముందే గుర్తించండి. సరిగ్గా స్పందించండి."], goals:["What we aim for","మా లక్ష్యాలు"]
+};
+
+/* Recommendation text: [problem, reason, action, benefit], each [en, te] */
+const R = {
+do_low:[["Dissolved oxygen is low","నీటిలో ఆక్సిజన్ తక్కువగా ఉంది"],["Night-time use by algae, heat, crowding, excess waste or an aerator fault.","రాత్రి ఆల్గే వినియోగం, వేడి, ఎక్కువ సాంద్రత, వ్యర్థాలు లేదా ఏరేటర్ లోపం."],["Your pond oxygen level is low. Please check the aerator. If DO is below your species' need and it is safe to operate, switch it on. Re-check DO after 30 minutes. Do not use an ordinary fan in place of a pond aerator.","మీ చెరువులో ఆక్సిజన్ స్థాయి తక్కువగా ఉంది. ఏరేటర్‌ను తనిఖీ చేయండి. DO మీ జాతికి అవసరమైన స్థాయి కంటే తక్కువగా ఉండి, నడపడం సురక్షితమైతే ఆన్ చేయండి. 30 నిమిషాల తర్వాత నీటిలో ఆక్సిజన్ స్థాయిని మళ్లీ పరిశీలించండి. చెరువు ఏరేటర్‌కు బదులుగా సాధారణ ఫ్యాన్ వాడవద్దు."],["Less breathing stress and lower risk of fish death.","చేపల శ్వాస ఒత్తిడి, మరణ ప్రమాదం తగ్గుతాయి."]],
+temp_high:[["Water temperature is high","నీటి ఉష్ణోగ్రత ఎక్కువగా ఉంది"],["Strong sun, hot weather or shallow water.","తీవ్రమైన ఎండ, వేడి వాతావరణం లేదా తక్కువ లోతు."],["Check DO more often, especially at dawn and night. Use suitable aeration if DO readings call for it, maintain water depth and ask an expert about feeding in heat.","DOను తరచుగా, ముఖ్యంగా తెల్లవారుజామున, రాత్రి పరీక్షించండి. DO రీడింగ్‌లను బట్టి ఏరేషన్ వాడండి, నీటి లోతు కాపాడండి, వేడిలో మేత గురించి నిపుణుడిని అడగండి."],["Reduces heat stress.","వేడి ఒత్తిడి తగ్గుతుంది."]],
+temp_low:[["Water temperature is low","నీటి ఉష్ణోగ్రత తక్కువగా ఉంది"],["Cold weather or rain cooling the pond.","చలి వాతావరణం లేదా వర్షం వల్ల నీరు చల్లబడటం."],["Watch feeding closely, avoid leftover feed and monitor temperature and DO.","మేత తినడాన్ని గమనించండి, మేత మిగలకుండా చూడండి, ఉష్ణోగ్రత, DO పరీక్షించండి."],["Less wasted feed and stress.","మేత వృథా, ఒత్తిడి తగ్గుతాయి."]],
+ph_high:[["pH is high","pH ఎక్కువగా ఉంది"],["Dense algae in afternoon sun, or a sensor calibration error.","మధ్యాహ్న ఎండలో దట్టమైన ఆల్గే లేదా సెన్సార్ క్యాలిబ్రేషన్ లోపం."],["First verify with a test kit and check sensor calibration. Consult aquaculture guidance before applying any corrective chemical.","ముందుగా టెస్ట్ కిట్‌తో నిర్ధారించి, సెన్సార్ క్యాలిబ్రేషన్ చూడండి. ఏదైనా రసాయనం వేసే ముందు ఆక్వా నిపుణుల సలహా తీసుకోండి."],["Avoids wrong treatment and gill stress.","తప్పు చికిత్స, మొప్పల ఒత్తిడి నివారణ."]],
+ph_low:[["pH is low","pH తక్కువగా ఉంది"],["Rain runoff, acidic soil, decaying waste or a sensor error.","వర్షపు నీటి ప్రవాహం, ఆమ్ల నేల, కుళ్ళిన వ్యర్థాలు లేదా సెన్సార్ లోపం."],["First verify with a test kit and check sensor calibration. Consult aquaculture guidance before applying any corrective chemical or lime.","ముందుగా టెస్ట్ కిట్‌తో నిర్ధారించి, సెన్సార్ చూడండి. రసాయనం లేదా సున్నం వేసే ముందు ఆక్వా నిపుణుల సలహా తీసుకోండి."],["Avoids wrong treatment.","తప్పు చికిత్స నివారణ."]],
+nh3_high:[["Ammonia is high","అమ్మోనియా ఎక్కువగా ఉంది"],["Excess feed, organic waste or weak breakdown of waste.","అధిక మేత, సేంద్రియ వ్యర్థాలు లేదా వ్యర్థాలు సరిగా విచ్ఛిన్నం కాకపోవడం."],["Check feeding practice and leftover feed, remove organic waste, check DO, pH and temperature, confirm with a test kit and get expert-guided corrective measures.","మేత విధానం, మిగిలిన మేత చూడండి, సేంద్రియ వ్యర్థాలు తొలగించండి, DO, pH, ఉష్ణోగ్రత పరీక్షించండి, టెస్ట్ కిట్‌తో నిర్ధారించి నిపుణుల సలహాతో చర్యలు తీసుకోండి."],["Protects gills and lowers death risk.","మొప్పలకు రక్షణ, మరణ ప్రమాదం తగ్గుదల."]],
+turb_high:[["Water clarity is poor (high turbidity)","నీరు ఎక్కువ మసకగా ఉంది"],["Suspended soil, runoff, plankton bloom or bottom disturbance.","తేలే మట్టి, ప్రవాహ నీరు, ప్లాంక్టన్ పెరుగుదల లేదా అడుగు మట్టి కలత."],["Check suspended particles, water colour, inflow and bank erosion.","నీటిలో తేలే కణాలు, నీటి రంగు, లోపలికి వచ్చే నీరు, గట్ల కోత పరిశీలించండి."],["Better light and gill health.","మంచి వెలుతురు, మొప్పల ఆరోగ్యం."]],
+turb_low:[["Water is unusually clear","నీరు అసాధారణంగా స్పష్టంగా ఉంది"],["Low plankton or a fouled sensor.","ప్లాంక్టన్ తక్కువ లేదా సెన్సార్‌పై మురికి."],["Clean the sensor and check pond colour. Ask an expert before changing pond management.","సెన్సార్ శుభ్రం చేసి, చెరువు రంగు చూడండి. నిర్వహణ మార్చే ముందు నిపుణుడిని అడగండి."],["Correct readings and stable pond.","సరైన రీడింగ్‌లు, స్థిరమైన చెరువు."]],
+level_low:[["Water level is low","నీటి మట్టం తక్కువగా ఉంది"],["Evaporation, seepage, leakage or weak inflow.","ఆవిరి, ఇంకిపోవడం, లీకేజీ లేదా తక్కువ నీటి రాక."],["Check water inflow, evaporation, bunds and leaks. Test source water before adding it.","నీటి రాక, ఆవిరి, గట్లు, లీకులు చూడండి. నీరు కలిపే ముందు ఆ నీటిని పరీక్షించండి."],["More space and steadier temperature.","ఎక్కువ స్థలం, స్థిరమైన ఉష్ణోగ్రత."]],
+level_high:[["Water level is high","నీటి మట్టం ఎక్కువగా ఉంది"],["Heavy rain or excess inflow.","భారీ వర్షం లేదా అధిక నీటి రాక."],["Inspect bunds, screens and outlets to prevent overflow and fish escape.","పొంగిపొర్లకుండా, చేపలు బయటకు పోకుండా గట్లు, జాలీలు, తూములు పరిశీలించండి."],["Prevents loss of stock.","చేపల నష్టం నివారణ."]],
+cl_high:[["Chlorine detected","క్లోరిన్ గుర్తించబడింది"],["Treated tap water or disinfectant entering the pond, or a sensor error.","శుద్ధి చేసిన కుళాయి నీరు లేదా క్రిమిసంహారకం చెరువులోకి రావడం, లేదా సెన్సార్ లోపం."],["Stop any suspected chlorinated inflow, confirm with a test kit and contact an aquaculture expert.","క్లోరిన్ ఉన్న నీరు రావడం అనుమానమైతే ఆపండి, టెస్ట్ కిట్‌తో నిర్ధారించి ఆక్వా నిపుణుడిని సంప్రదించండి."],["Protects gills from chemical injury.","రసాయన హాని నుండి మొప్పలకు రక్షణ."]],
+sensor:[["A sensor is not reporting","ఒక సెన్సార్ సమాచారం పంపడం లేదు"],["Loose cable, power, probe or network fault.","వదులైన వైరు, విద్యుత్, ప్రోబ్ లేదా నెట్‌వర్క్ లోపం."],["Check power, wiring and the probe. Test the water manually until it works again.","విద్యుత్, వైరింగ్, ప్రోబ్ చూడండి. సరిచేసే వరకు చేతితో నీటిని పరీక్షించండి."],["No blind spots in monitoring.","పర్యవేక్షణలో లోపం ఉండదు."]],
+rain:[["Heavy rainfall is forecast","భారీ వర్ష సూచన"],["Rain can quickly change water level, pH and temperature.","వర్షం నీటి మట్టం, pH, ఉష్ణోగ్రతను త్వరగా మార్చగలదు."],["Monitor water level, pH and temperature often. Check bunds, outlets and runoff entry.","నీటి మట్టం, pH, ఉష్ణోగ్రత తరచుగా చూడండి. గట్లు, తూములు, బయటి నీరు రాకను పరిశీలించండి."],["Early warning of sudden water-quality change.","ఆకస్మిక నీటి మార్పులకు ముందస్తు సిద్ధత."]],
+hot:[["Hot weather expected","వేడి వాతావరణం"],["Heat can warm the pond and reduce oxygen.","వేడి వల్ల నీరు వేడెక్కి ఆక్సిజన్ తగ్గవచ్చు."],["Check pond water temperature and DO, especially before dawn. Confirm the aerator is working.","చెరువు నీటి ఉష్ణోగ్రత, DO ముఖ్యంగా తెల్లవారకముందు పరీక్షించండి. ఏరేటర్ పనిచేస్తోందని నిర్ధారించుకోండి."],["Ready before oxygen falls.","ఆక్సిజన్ తగ్గకముందే సిద్ధత."]],
+trend:[["A reading is moving toward its limit","ఒక విలువ పరిమితి వైపు వెళ్తోంది"],["Recent history shows a steady change.","ఇటీవలి చరిత్రలో స్థిరమైన మార్పు కనిపిస్తోంది."],["Check this parameter again within an hour and look for the cause.","ఈ విలువను గంటలోపు మళ్లీ పరీక్షించి కారణం వెతకండి."],["Act before it becomes a problem.","సమస్య కాకముందే చర్య."]],
+routine:[["Daily pond check","రోజువారీ చెరువు పరిశీలన"],["Regular checks catch problems that sensors can miss.","సెన్సార్లు గుర్తించని సమస్యలు క్రమ పరిశీలనతో తెలుస్తాయి."],["Watch fish behaviour and feeding, check DO at dawn, and look at water colour and smell.","చేపల కదలిక, మేత తినడం చూడండి, తెల్లవారుజామున DO పరీక్షించండి, నీటి రంగు, వాసన గమనించండి."],["Healthier fish and better harvest.","ఆరోగ్యకర చేపలు, మంచి దిగుబడి."]],
+clean:[["Sensor care","సెన్సార్ల సంరక్షణ"],["Dirty or uncalibrated probes give wrong values.","మురికి లేదా క్యాలిబ్రేట్ చేయని ప్రోబ్‌లు తప్పు విలువలు ఇస్తాయి."],["Clean probes weekly and calibrate as the maker advises.","వారానికోసారి ప్రోబ్‌లు శుభ్రం చేసి, తయారీదారు సూచన ప్రకారం క్యాలిబ్రేట్ చేయండి."],["Trustworthy alerts.","నమ్మదగిన హెచ్చరికలు."]]
+};
+
+let lang = (()=>{try{return localStorage.getItem('wq_lang')||'en'}catch(e){return 'en'}})();
+const tr = pair => pair[lang==='te'?1:0];
+function t(k, vars){ let s = T[k] ? tr(T[k]) : k; for(const v in vars||{}) s = s.replace('{'+v+'}', vars[v]); return s; }
+</script>
+<script>/* Parameters, data sources and rule engine. No page markup here. */
+const PARAMS = ['level','ph','temp','do','turb','nh3','cl'];
+const META = {
+  level:{unit:'%',dp:0,icon:'📏',base:84,amp:1.5},
+  ph:{unit:'pH',dp:2,icon:'🧪',base:7.6,amp:.25},
+  temp:{unit:'°C',dp:1,icon:'🌡️',base:28.4,amp:1.4},
+  do:{unit:'mg/L',dp:2,icon:'🫧',base:6.4,amp:.7},
+  turb:{unit:'NTU',dp:0,icon:'🌫️',base:32,amp:5},
+  nh3:{unit:'mg/L',dp:3,icon:'⚗️',base:.022,amp:.006},
+  cl:{unit:'mg/L',dp:3,icon:'💧',base:.002,amp:.001}
+};
+/* [critical below, warning below, warning above, critical above] — editable starting values */
+const DEFAULT_TH = { level:[50,70,95,100], ph:[6,6.5,8.5,9], temp:[20,25,32,35], do:[3,5,null,null], turb:[null,10,60,100], nh3:[null,null,.05,.2], cl:[null,null,.01,.03] };
+
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem('wq_'+k); return v===null?d:JSON.parse(v) }catch(e){ return d } },
+  set(k,v){ try{ localStorage.setItem('wq_'+k, JSON.stringify(v)) }catch(e){} }
+};
+const state = {
+  th: store.get('th', structuredClone(DEFAULT_TH)),
+  cfg: store.get('cfg', {source:'demo', channel:'', key:'', fbUrl:'', fbPath:'ponds/pond1/readings', api:'http://localhost:5000'}),
+  pond: store.get('pond', 1), scenario:'normal',
+  history:[], latest:null, lastSync:null, cloudOk:false, alerts:[], weather:null, anomaly:null, seq:0
+};
+const isDemo = () => state.cfg.source==='demo';
+const HOUR = 36e5;
+
+/* ---------- Demo simulator: deterministic waves, never presented as real ---------- */
+const SC = { lowdo:{do:2.4}, heat:{temp:35.6,do:4.6}, ph:{ph:9.2}, lowph:{ph:5.8}, nh3:{nh3:.26}, turb:{turb:118}, level:{level:56}, cl:{cl:.045}, rain:{level:96,ph:6.4,temp:26}, disc:{do:null}, normal:{} };
+function wave(k, ts, step){
+  const m = META[k], h = ts/HOUR + state.pond*3.1;
+  const day = Math.sin((new Date(ts).getHours()-9)/24*2*Math.PI);
+  const dayPart = (k==='temp'||k==='do'||k==='ph') ? day*.7 : 0;
+  const wiggle = .3*Math.sin(h*1.7+k.length) + .18*Math.sin(h*.31+k.charCodeAt(0)) + (step? .12*Math.sin(step*.9+k.charCodeAt(0)) : 0);
+  return +Math.max(0, m.base + m.amp*(dayPart+wiggle)).toFixed(m.dp+1);
+}
+function demoHistory(){
+  const out=[], now=Date.now();
+  for(let i=720;i>0;i--){
+    const ts=now-i*HOUR, r={ts}; PARAMS.forEach(k=>r[k]=wave(k,ts));
+    if(i>=100&&i<103) r.do=4.3;            // past episodes so history has something to show
+    if(i>=55&&i<57) r.nh3=.07;
+    if(i>=200&&i<204) r.turb=null;
+    out.push(r);
+  }
+  return out;
+}
+function demoReading(){
+  const ts=Date.now(), r={ts}, sc=SC[state.scenario]; state.seq++;
+  PARAMS.forEach(k=>{
+    let v = wave(k,ts,state.seq);
+    if(k in sc) v = sc[k]===null ? null : +(sc[k] + (v-META[k].base)*.08).toFixed(META[k].dp+1);
+    r[k]=v;
+  });
+  return r;
+}
+
+/* ---------- Real data adapters. Every adapter returns [{ts, level, ph, temp, do, turb, nh3, cl}] ---------- */
+const num = v => (v===null||v===undefined||v===''||!isFinite(Number(v))) ? null : Number(v);
+const LIMITS = { level:[0,150], ph:[0,14], temp:[-5,60], do:[0,25], turb:[0,4000], nh3:[0,100], cl:[0,20] };
+function clean(raw){
+  let ts = typeof raw.ts==='number' ? raw.ts : Date.parse(raw.ts);
+  if(ts<1e12) ts*=1000;
+  const r={ts};
+  PARAMS.forEach(k=>{ const v=num(raw[k]); r[k] = (v===null||v<LIMITS[k][0]||v>LIMITS[k][1]) ? null : v; });
+  return r;
+}
+/* ThingSpeak field order */
+const TS_FIELDS = {field1:'ph',field2:'temp',field3:'do',field4:'turb',field5:'nh3',field6:'cl',field7:'level'};
+async function getJSON(url){ const res = await fetch(url,{signal:AbortSignal.timeout(10000)}); if(!res.ok) throw new Error(res.status); return res.json(); }
+const ADAPTERS = {
+  async thingspeak(c){
+    const j = await getJSON(`https://api.thingspeak.com/channels/${encodeURIComponent(c.channel)}/feeds.json?results=8000${c.key?'&api_key='+encodeURIComponent(c.key):''}`);
+    return j.feeds.map(f=>{ const o={ts:f.created_at}; for(const x in TS_FIELDS) o[TS_FIELDS[x]]=f[x]; return o; });
+  },
+  async firebase(c){
+    const j = await getJSON(`${c.fbUrl.replace(/\/$/,'')}/${c.fbPath.replace(/^\/|\/$/g,'')}.json?orderBy=%22%24key%22&limitToLast=2000`);
+    return Object.values(j||{});
+  },
+  async api(c){ return getJSON(`${c.api.replace(/\/$/,'')}/api/readings?limit=5000`); }
+};
+const STALE_MS = 5*60e3;
+const isFresh = () => isDemo() || (state.cloudOk && state.latest && Date.now()-state.latest.ts < STALE_MS);
+
+async function poll(){
+  const src = state.cfg.source;
+  if(src==='demo'){
+    const r=demoReading(); state.latest=r; state.lastSync=Date.now();
+    state.history.push(r); if(state.history.length>1500) state.history.shift();
+  } else {
+    try{
+      const rows = (await ADAPTERS[src](state.cfg)).map(clean).filter(r=>isFinite(r.ts)).sort((a,b)=>a.ts-b.ts);
+      if(state.cfg.source!==src) return;
+      state.history=rows; state.latest=rows.at(-1)||null; state.cloudOk=true; state.lastSync=Date.now();
+      if(src==='api') state.anomaly = await getJSON(state.cfg.api.replace(/\/$/,'')+'/api/anomaly').catch(()=>null);
+    }catch(e){ state.cloudOk=false; }
+  }
+  checkAlerts();
+}
+
+/* ---------- Rule engine ---------- */
+function status(k,v){
+  if(v===null||v===undefined) return {s:'offline'};
+  const [cl,wl,wh,ch]=state.th[k];
+  if(cl!==null&&v<cl) return {s:'critical',dir:'low'};
+  if(ch!==null&&v>ch) return {s:'critical',dir:'high'};
+  if(wl!==null&&v<wl) return {s:'warning',dir:'low'};
+  if(wh!==null&&v>wh) return {s:'warning',dir:'high'};
+  return {s:'normal'};
+}
+/* In live mode, readings older than 5 minutes are not treated as current. */
+const current = k => isFresh() && state.latest ? state.latest[k] : null;
+function score(reading){
+  if(!reading || PARAMS.every(k=>reading[k]===null)) return null;
+  let s=100;
+  PARAMS.forEach(k=>{ const x=status(k,reading[k]).s, w=(k==='do'||k==='nh3')?1.3:1;
+    if(x==='warning') s-=12*w; else if(x==='critical') s-=30*w; else if(x==='offline') s-=5; });
+  return Math.max(0,Math.round(s));
+}
+function overall(){
+  const st=PARAMS.map(k=>status(k,current(k)).s);
+  if(st.every(s=>s==='offline')) return 'unknown';
+  if(st.includes('critical')) return 'crit_cond';
+  if(st.includes('warning')||st.includes('offline')||score(state.latest)<80) return 'attention';
+  return 'healthy';
+}
+/* Least-squares slope per hour over the recent window */
+function slope(k, hours=3){
+  const now=state.latest?.ts||Date.now();
+  const pts=state.history.filter(r=>r.ts>=now-hours*HOUR && r[k]!==null).map(r=>[(r.ts-now)/HOUR,r[k]]);
+  if(pts.length<3 || pts.at(-1)[0]-pts[0][0] < 1) return 0;
+  const mx=pts.reduce((a,p)=>a+p[0],0)/pts.length, my=pts.reduce((a,p)=>a+p[1],0)/pts.length;
+  const den=pts.reduce((a,p)=>a+(p[0]-mx)**2,0);
+  return den ? pts.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/den : 0;
+}
+function projections(){
+  return PARAMS.flatMap(k=>{
+    const v=current(k); if(status(k,v).s!=='normal') return [];
+    const m=slope(k,6); if(Math.abs(m) < META[k].amp*.08) return [];
+    const [,wl,wh]=state.th[k], lim = m>0?wh:wl; if(lim===null) return [];
+    const h=(lim-v)/m; return h>0&&h<=6 ? [{k,h:Math.max(.5,h).toFixed(1)}] : [];
+  });
+}
+function suddenTemp(){
+  const v=current('temp'); if(v===null) return false;
+  const old=state.history.find(r=>r.ts>=state.latest.ts-3*HOUR && r.temp!==null);
+  return old && Math.abs(v-old.temp)>=3;
+}
+function weatherImpacts(){
+  const w=state.weather; if(!w) return [];
+  const h=w.hours, temps=h.map(x=>x.temp), rain=h.reduce((a,x)=>a+x.rain,0), max=Math.max(...temps);
+  const out=[];
+  if(rain>=35) out.push('wi_heavy'); else if(rain>=5) out.push('wi_rain');
+  if(max>=35) out.push('wi_hot');
+  if(max>=31 && h.slice(0,12).reduce((a,x)=>a+x.cloud,0)/12>=70) out.push('wi_humid');
+  if(max-Math.min(...temps)>=10) out.push('wi_swing');
+  return out;
+}
+function recommendations(){
+  const list=[], add=(id,cat,risk,farmer,k)=>list.push({id,cat,risk,farmer,k});
+  PARAMS.forEach(k=>{
+    const x=status(k,current(k));
+    if(x.s==='offline') add('sensor', 'now','medium',true,k);
+    else if(x.s!=='normal'){ const id=`${k}_${x.dir}`; if(R[id]) add(id, x.s==='critical'?'now':'prev', x.s==='critical'?'high':'medium', true, k); }
+  });
+  const wi=weatherImpacts();
+  if(wi.includes('wi_heavy')) add('rain','prev','medium',true);
+  if(wi.includes('wi_hot')||wi.includes('wi_humid')) add('hot','prev','medium',true);
+  projections().forEach(p=>add('trend','prev','medium',true,p.k));
+  add('routine','routine','low',true); add('clean','routine','low',true);
+  const rank={high:0,medium:1,low:2};
+  return list.sort((a,b)=>rank[a.risk]-rank[b.risk]);
+}
+
+/* ---------- Alerts (stored separately for demo and each live source) ---------- */
+const alertKey = () => isDemo() ? 'alerts_demo_'+state.pond : 'alerts_'+state.cfg.source;
+let active = {};
+function pushAlert(a){
+  const al={id:Date.now()+'-'+Math.random().toString(36).slice(2,6), ts:Date.now(), read:false, ...a};
+  state.alerts.unshift(al); state.alerts=state.alerts.slice(0,200); store.set(alertKey(),state.alerts);
+  if(!al.seed && al.sev!=='info' && window.onNewAlert) window.onNewAlert(al);
+}
+function condition(key, sig, make){
+  if(sig){ if(active[key]!==sig){ pushAlert(make()); active[key]=sig; } }
+  else delete active[key];
+}
+function checkAlerts(){
+  if(!isDemo() && !isFresh()){
+    condition('link','stale',()=>({type:'sensor',sev:'warning',k:null,msg:'live_down'}));
+    return;
+  }
+  delete active.link;
+  PARAMS.forEach(k=>{
+    const v=current(k), x=status(k,v), prev=active[k];
+    if(x.s==='normal'){ if(prev){ pushAlert({type:'info',sev:'info',k,value:v,msg:'a_normal'}); delete active[k]; } return; }
+    const sig = x.s+(x.dir||'');
+    condition(k,sig,()=> x.s==='offline' ? {type:'sensor',sev:'warning',k,value:null,msg:'a_sensor'}
+      : {type:x.s,sev:x.s,k,value:v,msg:`a_${x.s==='critical'?'crit':'warn'}_${x.dir}`,rec:`${k}_${x.dir}`});
+  });
+  condition('trendT', slope('temp',3)>.8 && status('temp',current('temp')).s==='normal' ? 'up':null, ()=>({type:'warning',sev:'warning',k:'temp',value:current('temp'),msg:'a_trend',rec:'temp_high'}));
+  condition('sudden', suddenTemp()?'y':null, ()=>({type:'warning',sev:'warning',k:'temp',value:current('temp'),msg:'a_sudden',rec:'trend'}));
+}
+function weatherAlerts(){
+  const w=state.weather; if(!w) return;
+  weatherImpacts().forEach(id=>{
+    const sig=`${w.demo?'d':'l'}:${w.name}:${new Date().toDateString()}`;
+    if(state.alerts.some(a=>a.msg===id && a.sig===sig)) return;
+    const rain=w.hours.reduce((a,x)=>a+x.rain,0);
+    pushAlert({type:'weather',sev:'warning',k:null,msg:id,sig,wdemo:w.demo,valueText: (id==='wi_rain'||id==='wi_heavy') ? `${rain.toFixed(0)} mm / 24 h` : `${Math.max(...w.hours.map(x=>x.temp)).toFixed(0)} °C`});
+  });
+}
+
+/* ---------- Weather: Open-Meteo (free, no key) with labelled sample fallback ---------- */
+function sampleWeather(heavy){
+  const now=new Date(); now.setMinutes(0,0,0);
+  const hours=Array.from({length:24},(_,i)=>{ const ts=+now+i*HOUR, d=Math.sin((new Date(ts).getHours()-9)/24*2*Math.PI);
+    return {ts,temp:29+4*d-(heavy?3:0),rain:heavy&&i>2&&i<15?5.5:0,cloud:heavy?92:45,code:heavy&&i>2&&i<15?63:2}; });
+  const days=Array.from({length:7},(_,i)=>({ts:+now+i*24*HOUR,max:33-(heavy&&i<2?4:i%3),min:24+i%2,rain:heavy&&i<2?55:i%4===3?6:0,code:heavy&&i<2?63:2}));
+  const at=(h,m)=>new Date(now).setHours(h,m);
+  return {demo:true,name:'Bhimavaram (sample)',cur:{temp:hours[0].temp,hum:heavy?91:68,rain:heavy?2:0,wind:heavy?24:11,cloud:hours[0].cloud,code:heavy?61:2},hours,days,sunrise:at(6,18),sunset:at(17,30)};
+}
+async function loadWeather(){
+  const loc=store.get('loc',{name:'Bhimavaram',lat:16.5449,lon:81.5212});
+  if(isDemo() && state.scenario==='rain'){ state.weather=sampleWeather(true); }
+  else try{
+    const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,cloud_cover,weather_code&hourly=temperature_2m,precipitation,cloud_cover,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code,sunrise,sunset&timezone=auto&timeformat=unixtime&forecast_days=7`);
+    const c=j.current, H=j.hourly, D=j.daily, i0=Math.max(0,H.time.findIndex(x=>x*1000>Date.now()-HOUR));
+    state.weather={demo:false,name:loc.name,
+      cur:{temp:c.temperature_2m,hum:c.relative_humidity_2m,rain:c.precipitation,wind:c.wind_speed_10m,cloud:c.cloud_cover,code:c.weather_code},
+      hours:H.time.slice(i0,i0+24).map((x,n)=>({ts:x*1000,temp:H.temperature_2m[i0+n],rain:H.precipitation[i0+n],cloud:H.cloud_cover[i0+n],code:H.weather_code[i0+n]})),
+      days:D.time.map((x,n)=>({ts:x*1000,max:D.temperature_2m_max[n],min:D.temperature_2m_min[n],rain:D.precipitation_sum[n],code:D.weather_code[n]})),
+      sunrise:D.sunrise[0]*1000, sunset:D.sunset[0]*1000};
+  }catch(e){ state.weather=sampleWeather(false); }
+  weatherAlerts();
+}
+
+function resetData(){
+  state.history=[]; state.latest=null; state.lastSync=null; state.cloudOk=false; state.anomaly=null; state.seq=0; active={};
+  state.alerts=store.get(alertKey(),null);
+  if(isDemo()) state.history=demoHistory();
+  if(state.alerts===null){
+    state.alerts=[];
+    if(isDemo()){
+      const h=state.history;
+      pushAlert({seed:true,read:true,ts:h.at(-101).ts,type:'warning',sev:'warning',k:'do',value:4.3,msg:'a_warn_low',rec:'do_low'});
+      pushAlert({seed:true,read:true,ts:h.at(-56).ts,type:'warning',sev:'warning',k:'nh3',value:.07,msg:'a_warn_high',rec:'nh3_high'});
+      state.alerts.sort((a,b)=>b.ts-a.ts);
+    }
+  }
+}
+</script>
+<script>/* Small dependency-free SVG charts (work offline). */
+function path(points){ let d='', pen=false; points.forEach(p=>{ if(!p){pen=false;return} d+=(pen?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1); pen=true; }); return d; }
+function spark(values, color){
+  const v=values.filter(x=>x!==null); if(v.length<2) return '<svg class="spark" viewBox="0 0 120 32"></svg>';
+  const min=Math.min(...v), span=(Math.max(...v)-min)||1;
+  const p=values.map((x,i)=>x===null?null:[i/(values.length-1)*120, 29-(x-min)/span*26]);
+  return `<svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d="${path(p)}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+/* series: [{name, color, pts:[[x, y|null]]}] ; opt: {band:[lo,hi], fmtX, dp, unit} */
+const chartData = new Map(); let chartSeq=0;
+function lineChart(series, opt={}){
+  const all=series.flatMap(s=>s.pts).filter(p=>p[1]!==null);
+  if(!all.length) return `<p class="muted">${t('nodata')}</p>`;
+  const W=Math.max(300,Math.min(640,opt.width||(innerWidth<600?340:560))), H=220, L=46, R_=10, T_=10, B=26;
+  let x0=Math.min(...all.map(p=>p[0])), x1=Math.max(...all.map(p=>p[0])); if(x1===x0) x1=x0+1;
+  let y0=Math.min(...all.map(p=>p[1])), y1=Math.max(...all.map(p=>p[1]));
+  const pad=(y1-y0)*.15||Math.abs(y1)*.1||1; y0=Math.max(0,y0-pad); y1+=pad;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R_), Y=y=>T_+(1-(y-y0)/(y1-y0))*(H-T_-B);
+  const dp=opt.dp??1;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  if(opt.band){ const lo=Math.max(y0,opt.band[0]??y0), hi=Math.min(y1,opt.band[1]??y1); if(hi>lo) s+=`<rect x="${L}" y="${Y(hi)}" width="${W-L-R_}" height="${Y(lo)-Y(hi)}" class="band"/>`; }
+  for(let i=0;i<=4;i++){ const y=y0+(y1-y0)*i/4; s+=`<line x1="${L}" x2="${W-R_}" y1="${Y(y)}" y2="${Y(y)}" class="grid"/><text x="${L-6}" y="${Y(y)+4}" text-anchor="end">${y.toFixed(dp)}</text>`; }
+  for(let i=0;i<=3;i++){ const x=x0+(x1-x0)*i/3; s+=`<text x="${X(x)}" y="${H-8}" text-anchor="${i===0?'start':i===3?'end':'middle'}">${opt.fmtX?opt.fmtX(x):x.toFixed(0)}</text>`; }
+  series.forEach(se=>{ s+=`<path d="${path(se.pts.map(p=>p[1]===null?null:[X(p[0]),Y(p[1])]))}" fill="none" stroke="${se.color}" stroke-width="2.2" stroke-linejoin="round"/>`; });
+  s+=`<line class="cursor" y1="${T_}" y2="${H-B}" x1="-9" x2="-9"/></svg>`;
+  const id='c'+(++chartSeq); chartData.set(id,{series,opt,x0,x1,L,R_,W,X});
+  const legend=series.length>1?`<div class="legend">${series.map(se=>`<span><i style="background:${se.color}"></i>${se.name}</span>`).join('')}</div>`:'';
+  return `<div class="chart" data-chart="${id}">${legend}${s}<div class="tip" hidden></div></div>`;
+}
+document.addEventListener('pointermove', e=>{
+  const box=e.target.closest?.('.chart'); document.querySelectorAll('.tip').forEach(x=>{ if(!box||x.parentNode!==box) x.hidden=true });
+  if(!box) return; const d=chartData.get(box.dataset.chart); if(!d) return;
+  const svg=box.querySelector('svg'), r=svg.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width*d.W, x=d.x0+(px-d.L)/(d.W-d.L-d.R_)*(d.x1-d.x0);
+  let best=null; const rows=d.series.map(se=>{ let n=null; se.pts.forEach(p=>{ if(p[1]!==null&&(!n||Math.abs(p[0]-x)<Math.abs(n[0]-x))) n=p }); if(n&&!best) best=n; return n?`<b style="color:${se.color}">${se.name}: ${n[1].toFixed(d.opt.dp??1)} ${d.opt.unit||''}</b>`:''; });
+  if(!best) return;
+  const c=svg.querySelector('.cursor'); c.setAttribute('x1',d.X(best[0])); c.setAttribute('x2',d.X(best[0]));
+  const tip=box.querySelector('.tip'); tip.hidden=false; tip.innerHTML=`${d.opt.fmtX?d.opt.fmtX(best[0],true):best[0]}<br>${rows.join('<br>')}`;
+});
+function ring(value, color){
+  const C=2*Math.PI*52, v=value??0;
+  return `<svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="prog" stroke="${color}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle">${value??'—'}</text><text x="60" y="86" text-anchor="middle" class="small">/ 100</text></svg>`;
+}
+</script>
+<script>/* Pages, routing and events */
+const NAV=['home','dashboard','about','how','sensors','ai','weather','alerts','reco','history'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL={normal:'#12915a',warning:'#e07a00',critical:'#d63031',offline:'#7b8a94',info:'#0b7fab'};
+const loc=()=>lang==='te'?'te-IN':'en-IN';
+const fTime=ts=>ts?new Date(ts).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'}):t('never');
+const fDT=ts=>new Date(ts).toLocaleString(loc(),{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const fDay=ts=>new Date(ts).toLocaleDateString(loc(),{day:'2-digit',month:'short'});
+const isoDay=ts=>{const d=new Date(ts);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fmt=(k,v)=>v===null||v===undefined?'—':v.toFixed(META[k].dp);
+const pill=(s,label)=>`<span class="pill ${s}">${{normal:'✔',warning:'▲',critical:'✖',offline:'⦸',info:'ℹ'}[s]} ${label||t(s)}</span>`;
+const srcName=()=>t({demo:'src_demo',thingspeak:'src_ts',firebase:'src_fb',api:'src_api'}[state.cfg.source]);
+const ui={range:'daily',filter:'all',hParam:'all',from:'',to:'',cmp:'do',a:'',b:'',step:0,playing:null,test:null,notifyMsg:''};
+
+/* ---------- illustrations (original SVG) ---------- */
+const fish=(c,cls)=>`<svg class="fish ${cls}" viewBox="0 0 64 32" aria-hidden="true"><path fill="${c}" d="M4 16C16 0 40 2 50 14L62 5V27L50 18C40 30 16 32 4 16Z"/><circle cx="16" cy="13" r="2.5" fill="#06364a"/></svg>`;
+const prawn=cls=>`<svg class="fish ${cls}" viewBox="0 0 80 44" aria-hidden="true"><g fill="none" stroke="#ffb49a" stroke-width="1.5" stroke-linecap="round"><path d="M16 17Q4 4 1 12M17 15Q24 0 52 3"/><path d="M24 28l-5 10M31 29l-3 11M38 29l-1 11M45 29l1 10M52 28l3 9"/></g><path fill="#ff8f70" d="M6 21L21 14C34 6 56 8 66 20C70 25 70 30 67 33L78 32L72 38L76 43L63 40L59 34C62 30 61 27 57 26C46 31 28 31 18 25Z"/><path fill="none" stroke="#d9603f" stroke-width="1.5" d="M33 11q-4 9-1 18M43 11q-3 9 0 18M53 13q-4 7-2 14M61 18q-5 4-4 8"/><circle cx="19" cy="18" r="2.6" fill="#06364a"/></svg>`;
+function sensorArt(k){
+  const tip={ph:'<circle cx="60" cy="86" r="11" fill="#a8e6cf"/>',temp:'<rect x="54" y="72" width="12" height="28" rx="6" fill="#c9d6de"/>',do:'<rect x="46" y="74" width="28" height="18" rx="4" fill="#0b7fab"/><circle cx="84" cy="70" r="4" fill="#8fd8f0"/><circle cx="92" cy="56" r="3" fill="#8fd8f0"/>',turb:'<path d="M44 72h12v26H44zM64 72h12v26H64z" fill="#34495e"/><path d="M56 84h8" stroke="#ffb142" stroke-width="3" stroke-dasharray="2 2"/>',nh3:'<rect x="48" y="74" width="24" height="22" rx="11" fill="#9b8cd9"/>',cl:'<rect x="48" y="74" width="24" height="22" rx="4" fill="#e9c46a"/>',level:'<path d="M42 74h36l-6 14H48z" fill="#34495e"/><path d="M45 96q15 8 30 0M40 104q20 11 40 0" stroke="#0b7fab" stroke-width="2" fill="none"/>'}[k];
+  return `<svg class="sart" viewBox="0 0 120 120" aria-hidden="true"><rect x="0" y="62" width="120" height="58" fill="#d5f1f5"/><path d="M60 4v14" stroke="#06364a" stroke-width="4"/><rect x="44" y="16" width="32" height="24" rx="6" fill="#06364a"/><circle cx="52" cy="28" r="3" fill="#4be38a"/><rect x="53" y="40" width="14" height="36" fill="#5a7786"/>${tip}</svg>`;
+}
+function pondScene(){
+  return `<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="${innerWidth<760?'xMaxYMax':'xMidYMax'} slice" aria-hidden="true">
+  <circle cx="1010" cy="80" r="42" fill="#ffe29a"/>
+  <path d="M0 190Q200 110 420 180T860 165T1200 150V420H0Z" fill="#3f9d78"/>
+  <path d="M0 220Q300 185 600 222T1200 205V420H0Z" fill="#2f7f63"/>
+  <path d="M0 262Q150 240 300 262T600 262T900 262T1200 262V420H0Z" fill="#1596ad"/>
+  <path class="ripple" d="M0 300Q150 285 300 300T600 300T900 300T1200 300V420H0Z" fill="#0b6f8f" opacity=".8"/>
+  ${[760,880,1000].map((x,i)=>`<g class="bob" style="animation-delay:${i*.7}s"><rect x="${x}" y="238" width="46" height="30" rx="7" fill="#fff"/><circle cx="${x+11}" cy="253" r="4" fill="#12915a"/><path d="M${x+23} 268v58" stroke="#e6f6f8" stroke-width="4"/><rect x="${x+16}" y="322" width="14" height="22" rx="6" fill="#ffd166"/><path d="M${x+14} 228q9-10 18 0M${x+7} 220q16-18 32 0" stroke="#fff" stroke-width="3" fill="none"/></g>`).join('')}
+  </svg>`;
+}
+
+/* ---------- shared blocks ---------- */
+function banner(){
+  const cls=isDemo()?'demo':isFresh()?'live':'down';
+  return `<div class="banner ${cls}">${isDemo()?t('demo_badge'):t(isFresh()?'live_badge':'live_down',{src:srcName()})}</div>`;
+}
+const head=(k,p)=>`<header class="phead"><h1>${t(k)}</h1><p>${t(p)}</p></header>`;
+const last24=k=>{const end=state.latest?.ts||Date.now(); return state.history.filter(r=>r.ts>=end-24*HOUR).map(r=>r[k])};
+function rangeRows(range){
+  const hrs={daily:24,weekly:168,monthly:720}[range], end=state.latest?.ts||Date.now();
+  const rows=state.history.filter(r=>r.ts>=end-hrs*HOUR);
+  const bucket={daily:.25,weekly:3,monthly:12}[range]*HOUR, map=new Map();
+  rows.forEach(r=>{const b=Math.floor(r.ts/bucket); if(!map.has(b)) map.set(b,[]); map.get(b).push(r)});
+  return [...map.values()].map(g=>{const o={ts:g.at(-1).ts}; PARAMS.forEach(k=>{const v=g.map(r=>r[k]).filter(x=>x!==null); o[k]=v.length?v.reduce((a,x)=>a+x,0)/v.length:null}); return o});
+}
+function trendCharts(range, keys){
+  const rows=rangeRows(range), fx=(x,full)=>full?fDT(x):range==='daily'?fTime(x):fDay(x);
+  return `<div class="grid g2">${keys.map(k=>{const th=state.th[k]; return `<article class="card"><h3>${META[k].icon} ${t('p_'+k)} <small>(${META[k].unit})</small></h3>${lineChart([{name:t('p_'+k),color:'#0b7fab',pts:rows.map(r=>[r.ts,r[k]])}],{band:[th[1],th[2]],fmtX:fx,dp:META[k].dp,unit:META[k].unit})}</article>`}).join('')}</div><p class="muted">${t('safe_band')}</p>`;
+}
+const rangeTabs=()=>`<div class="tabs">${['daily','weekly','monthly'].map(r=>`<button data-act="range" data-v="${r}" class="${ui.range===r?'on':''}">${t(r)}</button>`).join('')}</div>`;
+function monitorCards(){
+  const sc=isFresh()?score(state.latest):null, o=overall(), os={healthy:'normal',attention:'warning',crit_cond:'critical',unknown:'offline'}[o];
+  const scores=state.history.slice(-30).map(score);
+  const card=(icon,name,val,unit,s,values,label)=>`<article class="card mon ${s}"><div class="mtop"><span class="ico">${icon}</span><span class="dot"></span></div><h3>${name}</h3><div class="big">${val} <small>${unit}</small></div>${pill(s,label)}${spark(values,COL[s])}<div class="muted tiny">${t('updated')}: ${fTime(state.latest?.ts)} · ${t(isDemo()?'simulated':'real')}</div></article>`;
+  return `<div class="grid g4">${card('🐟',t('p_monitor'),sc??'—','/100',os,scores,t(o))}${PARAMS.map(k=>{const v=current(k),s=status(k,v).s; return card(META[k].icon,t('p_'+k),fmt(k,v),META[k].unit,s,state.history.slice(-30).map(r=>r[k]))}).join('')}</div>`;
+}
+function scoreCard(){
+  const sc=isFresh()?score(state.latest):null, o=overall(), s={healthy:'normal',attention:'warning',crit_cond:'critical',unknown:'offline'}[o];
+  return `<article class="card center"><h3>${t('p_score')}</h3>${ring(sc,COL[s])}<div>${pill(s,t(o))}</div></article>`;
+}
+function recoCard(r){
+  const x=R[r.id], name=r.k?` — ${t('p_'+r.k)}`:'';
+  const s=r.risk==='high'?'critical':r.risk==='medium'?'warning':'normal';
+  return `<article class="card reco ${s}"><h3>${tr(x[0])}${name}</h3><p class="act">👉 ${tr(x[2])}</p><dl><dt>${t('r_reason')}</dt><dd>${tr(x[1])}</dd><dt>${t('r_risk')}</dt><dd>${pill(s,t(r.risk))}</dd><dt>${t('r_priority')}</dt><dd>${t(r.cat==='now'?'c_now':r.cat==='prev'?'c_prev':'c_routine')}</dd><dt>${t('r_benefit')}</dt><dd>${tr(x[3])}</dd><dt>${t('r_farmer')}</dt><dd>${t(r.farmer?'yes':'no')}</dd></dl></article>`;
+}
+const alertTitle=a=>a.msg==='live_down'?t('live_down',{src:srcName()}):t(a.msg,{p:a.k?t('p_'+a.k):''});
+const alertAction=a=>a.type==='weather'?t(a.msg):a.msg==='a_sensor'||a.msg==='live_down'?tr(R.sensor[2]):a.rec?tr(R[a.rec][2]):t('all_ok');
+function alertCard(a){
+  const val=a.valueText||(a.k&&a.value!=null?`${fmt(a.k,a.value)} ${META[a.k].unit}`:'—');
+  const kind=a.type==='weather'?t('a_weather'):a.type==='sensor'?t('sensor'):t(a.type);
+  const body=`${alertTitle(a)} (${val}) — ${alertAction(a)}${(isDemo()||a.wdemo)?' [DEMO]':''}`;
+  return `<article class="card alert ${a.sev} ${a.type} ${a.read?'isread':''}"><div class="row"><span class="pill ${a.sev}">${kind}</span>${isDemo()||a.wdemo?'<span class="tag">DEMO</span>':''}<span class="muted tiny">${t('datetime')}: ${fDT(a.ts)}</span></div><h3>${alertTitle(a)}</h3><dl><dt>${t('param')}</dt><dd>${a.k?t('p_'+a.k):a.type==='weather'?t('weather'):t('device')}</dd><dt>${t('detected')}</dt><dd>${val}</dd><dt>${t('severity')}</dt><dd>${t(a.sev)}</dd><dt>${t('action')}</dt><dd>${alertAction(a)}</dd></dl><div class="row">${a.read?`<span class="muted">✔ ${t('read')}</span>`:`<button class="btn sm" data-act="read" data-v="${a.id}">${t('mark_read')}</button>`}<a class="btn sm ghost" href="sms:?body=${encodeURIComponent(body)}">${t('sms')}</a><a class="btn sm ghost" href="mailto:?subject=${encodeURIComponent(t('title'))}&body=${encodeURIComponent(body)}">${t('email')}</a></div></article>`;
+}
+function impactList(){
+  const w=weatherImpacts();
+  return `${state.weather?.demo?`<div class="banner demo">${t('w_demo')}</div>`:''}<ul class="impact">${!state.weather?`<li>${t('w_loading')}</li>`:w.length?w.map(k=>`<li class="warn">⚠ ${t(k)}</li>`).join(''):`<li>✔ ${t('wi_none')}</li>`}</ul>`;
+}
+const STEP_ICONS=['⚙️','📡','🧮','☁️','🧠','🔀','🔔','💡','🐟'];
+
+/* ---------- pages ---------- */
+const PAGES={
+home(){return `<section class="hero">${pondScene()}${fish('#ffb26b','f1')}${fish('#ffd166','f2')}${fish('#a8e6cf','f3')}${prawn('s1')}${prawn('s2')}<div class="htext"><h1>${t('hero_h')}</h1><p>${t('hero_s')}</p><div class="row"><a class="btn" href="#how">${t('b_explore')}</a><a class="btn alt" href="#dashboard">${t('b_live')}</a><a class="btn ghost light" href="#ai">${t('b_ai')}</a></div></div></section>
+${banner()}<div class="grid g3">${scoreCard()}<article class="card"><h3>${t('top_actions')}</h3>${recommendations().slice(0,2).map(r=>`<p>👉 ${tr(R[r.id][2])}</p>`).join('')}<a href="#reco">${t('view_all')} →</a></article><article class="card"><h3>${t('wimpact')}</h3>${impactList()}<a href="#weather">${t('view_all')} →</a></article></div>
+<section class="final"><h2>${t('final_h')}</h2><p>${t('tagline')}</p><h3>${t('goals')}</h3><div class="chips">${t('st9d').split('|').map(x=>`<span>✔ ${x}</span>`).join('')}</div></section>`},
+
+about(){return `${head('n_about','ab_p')}<div class="grid g3">${[1,2,3,4,5,6,7].map(i=>`<article class="card"><div class="ico">${['💧','🐟','⚠️','📡','🧠','🔔','💡'][i-1]}</div><h3>${t('ab'+i)}</h3><p>${t('ab'+i+'d')}</p></article>`).join('')}</div><h2>${t('arch')}</h2><div class="arch">${t('arch_n').split('|').map((n,i)=>`<div class="node" style="animation-delay:${i*.1}s"><span>${['📡','🔌','🧮','☁️','🧠','🔔','💡','🐟'][i]}</span>${n}</div>`).join('<div class="arrow">➜</div>')}</div>`},
+
+how(){
+  const abnormal=overall()!=='healthy';
+  const items=Array.from({length:9},(_,i)=>{const n=i+1, on=ui.step===i;
+    const detail= n===6 ? `<div class="branches"><div class="branch ok ${!abnormal?'cur':''}"><b>${t('br_ok')}</b><ul>${t('st6ok').split('|').map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="branch bad ${abnormal?'cur':''}"><b>${t('br_bad')}</b><ul>${t('st6bad').split('|').map(x=>`<li>${x}</li>`).join('')}</ul></div></div><p>${t('now_status')}: <b>${t(abnormal?'br_bad':'br_ok')}</b> (${t(overall())})</p>` : `<ul>${t(`st${n}d`).split('|').map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    return `<li class="fstep ${on?'on':''} ${i<ui.step?'done':''}"><button data-act="step" data-v="${i}" aria-expanded="${on}"><span class="num">${STEP_ICONS[i]}</span><span><small>${t('step')} ${n}</small><br>${t('st'+n)}</span></button>${on||n===6?`<div class="fdetail card">${detail}</div>`:''}</li>`}).join('');
+  return `${head('n_how','how_p')}<button class="btn" data-act="play">${ui.playing?'⏸ '+t('stop'):'▶ '+t('play')}</button><ol class="flow">${items}</ol>`},
+
+sensors(){const c=state.cfg;
+  const devOk=!isDemo()&&isFresh();
+  return `${head('n_sensors','sense_p')}${banner()}<div class="grid g4 status">${[[t('device'),isDemo()?t('demo_not_conn'):t(devOk?'connected':'disconnected'),devOk],[t('cloud'),isDemo()?t('demo_not_conn'):t(state.cloudOk?'connected':'disconnected'),!isDemo()&&state.cloudOk],[t('last_sync'),isDemo()?`${fTime(state.lastSync)} (${t('simulated')})`:fTime(state.lastSync),devOk],[t('source'),srcName(),devOk]].map(x=>`<article class="card"><small>${x[0]}</small><div><span class="led ${x[2]?'on':''}"></span> <b>${x[1]}</b></div></article>`).join('')}</div>
+<div class="grid g4">${PARAMS.map(k=>{const v=current(k),s=status(k,v).s,th=state.th[k];return `<article class="card">${sensorArt(k)}<h3>${t('s_'+k)}</h3><p class="muted">${t('d_'+k)}</p><dl><dt>${t('reading')}</dt><dd class="strong">${fmt(k,v)} ${META[k].unit}</dd><dt>${t('unit')}</dt><dd>${META[k].unit}</dd><dt>${t('range')}</dt><dd>${th[1]!==null&&th[2]!==null?`${th[1]} – ${th[2]}`:th[1]!==null?`≥ ${th[1]}`:`≤ ${th[2]}`}</dd><dt>${t('working')}</dt><dd>${t(v===null?'not_working':isDemo()?'simulated':'ok')}</dd><dt>${t('connection')}</dt><dd>${v===null?t('disconnected'):isDemo()?t('demo_not_conn'):t('connected')}</dd></dl>${pill(s)}</article>`}).join('')}</div>
+<article class="card"><h2>${t('conn_h')}</h2><p>${t('conn_p')}</p><form id="connForm" class="form"><label>${t('source')}<select name="source">${['demo','thingspeak','firebase','api'].map((s,i)=>`<option value="${s}" ${c.source===s?'selected':''}>${t(['src_demo','src_ts','src_fb','src_api'][i])}</option>`).join('')}</select></label>
+<label data-for="thingspeak">${t('ch_id')}<input name="channel" value="${esc(c.channel)}"></label><label data-for="thingspeak">${t('read_key')}<input name="key" value="${esc(c.key)}"></label><label data-for="firebase">${t('db_url')}<input name="fbUrl" placeholder="https://your-project.firebaseio.com" value="${esc(c.fbUrl)}"></label><label data-for="firebase">${t('db_path')}<input name="fbPath" value="${esc(c.fbPath)}"></label><label data-for="api">${t('api_url')}<input name="api" value="${esc(c.api)}"></label><button class="btn">${t('save_connect')}</button></form><p class="muted">${t('pond_note')}</p></article>`},
+
+dashboard(){
+  const T_=ui.test;
+  return `${head('n_dashboard','dash_p')}${banner()}${monitorCards()}<div class="grid g3">${scoreCard()}<article class="card"><h3>${t('top_actions')}</h3>${overall()==='healthy'?`<p>✔ ${t('all_ok')}</p>`:recommendations().filter(r=>r.cat!=='routine').slice(0,3).map(r=>`<p>👉 <b>${tr(R[r.id][0])}.</b> ${tr(R[r.id][2])}</p>`).join('')}<a href="#reco">${t('view_all')} →</a></article><article class="card"><h3>${t('recent_alerts')}</h3>${state.alerts.slice(0,4).map(a=>`<p class="mini ${a.sev}">${alertTitle(a)}<br><small>${fDT(a.ts)}</small></p>`).join('')||`<p>${t('no_alerts')}</p>`}<a href="#alerts">${t('view_all')} →</a></article></div>
+<h2>${t('trend24')}</h2>${trendCharts('daily',['do','temp','ph','level'])}
+<article class="card"><h3>${t('test_h')}</h3><p class="muted">${t('test_p')}</p><form id="testForm" class="form"><label>pH<input name="ph" type="number" step="0.01" min="0" max="14" value="${T_?.ph??''}" required></label><label>${t('p_temp')} (°C)<input name="temp" type="number" step="0.1" min="0" max="50" value="${T_?.temp??''}" required></label><button class="btn">${t('check')}</button></form>${T_?`<div class="row">${['ph','temp'].map(k=>{const x=status(k,T_[k]);return `<div>${t('p_'+k)}: <b>${T_[k]}</b> ${pill(x.s)}${x.dir?`<p>👉 ${tr(R[k+'_'+x.dir][2])}</p>`:''}</div>`}).join('')}</div>`:''}</article>`},
+
+ai(){
+  const rows=state.history, end=state.latest?.ts||Date.now(), avg=(k,a,b)=>{const v=rows.filter(r=>r.ts>end-a*HOUR&&r.ts<=end-b*HOUR&&r[k]!==null).map(r=>r[k]);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+  const abn=PARAMS.filter(k=>status(k,current(k)).s!=='normal'), pr=projections();
+  const an=state.cfg.source!=='api'||!state.anomaly?t('anom_off'):state.anomaly.ready?t(state.anomaly.anomaly?'anom_yes':'anom_no'):t('anom_more');
+  return `${head('n_ai','ai_p')}${banner()}<div class="notice">🔎 ${t('rule_label')}</div>
+<div class="grid g3">${scoreCard()}<article class="card span2"><h3>${t('wq')}</h3><div class="scroll"><table><tr><th>${t('param')}</th><th>${t('value')}</th><th>${t('severity')}</th></tr>${PARAMS.map(k=>`<tr><td>${t('p_'+k)}</td><td>${fmt(k,current(k))} ${META[k].unit}</td><td>${pill(status(k,current(k)).s)}</td></tr>`).join('')}</table></div><p class="muted">${t('score_how')}</p></article></div>
+<div class="grid g2"><article class="card"><h3>${t('abn')}</h3>${abn.length?abn.map(k=>`<p>${pill(status(k,current(k)).s)} ${t('p_'+k)}: ${fmt(k,current(k))} ${META[k].unit}</p>`).join(''):`<p>✔ ${t('none_abn')}</p>`}<h3>${t('anom_h')}</h3><p>${an}</p></article>
+<article class="card"><h3>${t('pred')}</h3>${pr.length?pr.map(p=>`<p>▲ ${t('pred_item',{p:t('p_'+p.k),h:p.h})}</p>`).join(''):`<p>✔ ${t('pred_none')}</p>`}<h3>${t('wimpact')}</h3>${impactList()}</article>
+<article class="card span2"><h3>${t('pattern')}</h3><div class="chips light">${PARAMS.map(k=>{const a=avg(k,24,0),b=avg(k,192,24);if(a===null||b===null)return `<span>${t('p_'+k)}: ${t('nodata')}</span>`;const d=a-b,w=Math.abs(d)<META[k].amp*.25?'steady':d>0?'higher':'lower';return `<span>${t('p_'+k)}: <b>${t(w)}</b> (${fmt(k,a)} / ${fmt(k,b)})</span>`}).join('')}</div></article></div>
+${rangeTabs()}${trendCharts(ui.range,['temp','ph','do','level','nh3','turb'])}<h2>${t('recos')}</h2><div class="grid g3">${recommendations().slice(0,3).map(recoCard).join('')}</div><a class="btn" href="#reco">${t('view_all')}</a>`},
+
+weather(){
+  const w=state.weather, code=c=>c>=95?['⛈️','wc_storm']:c>=71&&c<=77?['❄️','wc_snow']:c>=51?['🌧️','wc_rain']:c>=45?['🌫️','wc_fog']:c>=2?['☁️','wc_cloud']:['☀️','wc_clear'];
+  const ctl=`<form id="locForm" class="form"><label>${t('search_ph')}<input name="q" required></label><button class="btn">${t('search')}</button><button type="button" class="btn ghost" data-act="geo">📍 ${t('my_loc')}</button><button type="button" class="btn ghost" data-act="wref">↻ ${t('refresh')}</button></form><p id="locMsg" class="muted"></p>`;
+  if(!w) return head('n_weather','w_p')+ctl+`<div class="loader"></div>`;
+  const c=w.cur, rain24=w.hours.reduce((a,x)=>a+x.rain,0), [ic,nm]=code(c.code);
+  return `${head('n_weather','w_p')}${ctl}<div class="banner ${w.demo?'demo':'live'}">${t(w.demo?'w_demo':'w_live')} · ${esc(w.name)}</div>
+<article class="card wnow"><div class="wicon">${ic}</div><div><small>${t('cur_w')}</small><div class="big">${t(nm)}</div></div><div><small>${t('air')}</small><div class="big">${c.temp.toFixed(1)} °C</div></div><div><small>${t('water_now')} · ${t(isDemo()?'simulated':'real')}</small><div class="big">${fmt('temp',current('temp'))} °C</div></div></article>
+<div class="grid g4">${[['💧','humidity',c.hum+' %'],['🌧️','rain',c.rain.toFixed(1)+' mm'],['☔','rain24',rain24.toFixed(1)+' mm'],['💨','wind',c.wind.toFixed(0)+' km/h'],['☁️','cloudc',c.cloud+' %'],['🌅','sunrise',fTime(w.sunrise)],['🌇','sunset',fTime(w.sunset)]].map(x=>`<article class="card"><span class="ico">${x[0]}</span><small>${t(x[1])}</small><div class="big">${x[2]}</div></article>`).join('')}</div>
+<article class="card"><h3>${t('wimpact')}</h3>${impactList()}</article>
+<div class="grid g2"><article class="card"><h3>${t('next24')}: ${t('air')} (°C)</h3>${lineChart([{name:t('air'),color:'#e07a00',pts:w.hours.map(h=>[h.ts,h.temp])}],{fmtX:fTime,unit:'°C'})}</article><article class="card"><h3>${t('next24')}: ${t('rain')} (mm)</h3>${lineChart([{name:t('rain'),color:'#0b7fab',pts:w.hours.map(h=>[h.ts,h.rain])}],{fmtX:fTime,unit:'mm'})}</article></div>
+<div class="strip">${w.hours.map(h=>`<div><small>${fTime(h.ts)}</small><span>${code(h.code)[0]}</span><b>${h.temp.toFixed(0)}°</b><small>${h.rain.toFixed(1)} mm</small></div>`).join('')}</div>
+<h2>${t('forecast')}</h2><div class="strip">${w.days.map(d=>`<div><small>${fDay(d.ts)}</small><span>${code(d.code)[0]}</span><b>${d.max.toFixed(0)}° / ${d.min.toFixed(0)}°</b><small>${d.rain.toFixed(0)} mm</small></div>`).join('')}</div>`},
+
+alerts(){
+  const f=ui.filter, match=a=>f==='all'||a.type===f, list=state.alerts.filter(match), un=list.filter(a=>!a.read), rd=list.filter(a=>a.read);
+  const perm='Notification'in window?Notification.permission:'denied';
+  return `${head('n_alerts','al_p')}${banner()}<div class="tabs">${['all','critical','warning','info','weather','sensor'].map(x=>`<button data-act="filter" data-v="${x}" class="${f===x?'on':''}">${t(x)}</button>`).join('')}</div>
+<div class="row"><button class="btn sm" data-act="readall">${t('mark_all')}</button><button class="btn sm ghost" data-act="notify">${t(perm==='granted'?'notify_ok':'notify_on')}</button><button class="btn sm ghost" data-act="clear">${t('clear_hist')}</button></div>${ui.notifyMsg?`<p>${t(ui.notifyMsg)}</p>`:''}<p class="muted">${t('notify_note')}</p>
+<h2>${t('active')} (${un.length})</h2><div class="grid g2">${un.slice(0,20).map(alertCard).join('')||`<p>${t('no_alerts')}</p>`}</div><h2>${t('history')} (${rd.length})</h2><div class="grid g2">${rd.slice(0,20).map(alertCard).join('')||`<p>${t('no_alerts')}</p>`}</div>
+<article class="card"><h2>${t('th_h')}</h2><p class="muted">${t('th_p')}</p><form id="thForm"><div class="scroll"><table><tr><th>${t('param')}</th><th>${t('cl_low')}</th><th>${t('w_low')}</th><th>${t('w_high')}</th><th>${t('cl_high')}</th></tr>${PARAMS.map(k=>`<tr><td>${t('p_'+k)} (${META[k].unit})</td>${state.th[k].map((v,i)=>`<td><input type="number" step="any" name="${k}_${i}" value="${v??''}" aria-label="${t('p_'+k)} ${t(['cl_low','w_low','w_high','cl_high'][i])}"></td>`).join('')}</tr>`).join('')}</table></div><div class="row"><button class="btn">${t('save')}</button><button type="button" class="btn ghost" data-act="threset">${t('reset')}</button><span id="thMsg"></span></div></form></article>`},
+
+reco(){const all=recommendations();
+  return `${head('n_reco','rc_p')}${banner()}<div class="notice">🛡️ ${t('safety')}</div><div class="notice">🔎 ${t('rule_label')}</div>${[['now','c_now','🚨'],['prev','c_prev','🛠️'],['routine','c_routine','📋']].map(([c,k,i])=>{const l=all.filter(r=>r.cat===c);return `<h2>${i} ${t(k)} (${l.length})</h2><div class="grid g3">${l.map(recoCard).join('')||`<p>${t('none_cat')}</p>`}</div>`}).join('')}`},
+
+history(){
+  const h=state.history, endT=state.latest?.ts||Date.now();
+  if(!ui.to){ui.to=isoDay(endT);ui.from=isoDay(endT-6*24*HOUR);ui.a=isoDay(endT-24*HOUR);ui.b=isoDay(endT-48*HOUR)}
+  const rows=filtered(), keys=ui.hParam==='all'?PARAMS:[ui.hParam], shown=rows.slice(-100).reverse();
+  const hourly=day=>h.filter(r=>isoDay(r.ts)===day&&r[ui.cmp]!==null).map(r=>[new Date(r.ts).getHours()+new Date(r.ts).getMinutes()/60,r[ui.cmp]]);
+  const sel=(name,val,list)=>`<select data-ui="${name}">${list.map(([v,l])=>`<option value="${v}" ${v===val?'selected':''}>${l}</option>`).join('')}</select>`;
+  const week=h.filter(r=>r.ts>endT-168*HOUR);
+  return `${head('n_history','hi_p')}${banner()}<div class="form"><label>${t('from')}<input type="date" data-ui="from" value="${ui.from}"></label><label>${t('to')}<input type="date" data-ui="to" value="${ui.to}"></label><label>${t('param')}${sel('hParam',ui.hParam,[['all',t('all')],...PARAMS.map(k=>[k,t('p_'+k)])])}</label><button class="btn" data-act="csv">⬇ ${t('csv')}</button></div>
+${rangeTabs()}${trendCharts(ui.range,ui.hParam==='all'?['do','temp','ph','nh3']:[ui.hParam])}
+<article class="card"><h2>${t('compare')}</h2><div class="form"><label>${t('param')}${sel('cmp',ui.cmp,PARAMS.map(k=>[k,t('p_'+k)]))}</label><label>${t('day_a')}<input type="date" data-ui="a" value="${ui.a}"></label><label>${t('day_b')}<input type="date" data-ui="b" value="${ui.b}"></label></div>${lineChart([{name:t('day_a')+' '+ui.a,color:'#0b7fab',pts:hourly(ui.a)},{name:t('day_b')+' '+ui.b,color:'#e07a00',pts:hourly(ui.b)}],{fmtX:x=>`${String(Math.floor(x)).padStart(2,'0')}:00`,dp:META[ui.cmp].dp,unit:META[ui.cmp].unit})}</article>
+<article class="card"><h2>${t('records')}</h2><p class="muted">${t('showing',{n:shown.length,t:rows.length})}</p><div class="scroll tall"><table><tr><th>${t('datetime')}</th>${keys.map(k=>`<th>${t('p_'+k)} (${META[k].unit})</th>`).join('')}</tr>${shown.map(r=>`<tr><td>${fDT(r.ts)}</td>${keys.map(k=>`<td class="${status(k,r[k]).s}">${fmt(k,r[k])}</td>`).join('')}</tr>`).join('')}</table></div></article>
+<article class="card"><h2>${t('conn_hist')}</h2><div class="scroll"><table><tr><th>${t('sensor')}</th><th>${t('uptime')}</th><th>${t('gaps')}</th></tr>${PARAMS.map(k=>{const okN=week.filter(r=>r[k]!==null).length;let g=0;week.forEach((r,i)=>{if(r[k]===null&&(i===0||week[i-1][k]!==null))g++});return `<tr><td>${t('s_'+k)}</td><td>${week.length?(okN/week.length*100).toFixed(1)+' %':'—'}</td><td>${g}</td></tr>`}).join('')}</table></div></article>
+<article class="card"><h2>${t('prev_alerts')}</h2><div class="scroll tall"><table><tr><th>${t('datetime')}</th><th>${t('severity')}</th><th>${t('action')}</th></tr>${state.alerts.map(a=>`<tr><td>${fDT(a.ts)}</td><td>${pill(a.sev)}</td><td>${alertTitle(a)}</td></tr>`).join('')}</table></div></article>`}
+};
+function filtered(){ return state.history.filter(r=>{const d=isoDay(r.ts); return d>=ui.from&&d<=ui.to}); }
+function downloadCSV(){
+  const keys=ui.hParam==='all'?PARAMS:[ui.hParam];
+  const lines=[['timestamp','data_type','pond',...keys.map(k=>`${k}_${META[k].unit}`)].join(',')];
+  filtered().forEach(r=>lines.push([new Date(r.ts).toISOString(), isDemo()?'DEMO_SIMULATED':'SENSOR', isDemo()?state.pond:'device', ...keys.map(k=>r[k]??'')].join(',')));
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));
+  a.download=`water-quality-${isDemo()?'DEMO-':''}${ui.from}_${ui.to}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* ---------- shell, routing ---------- */
+const route=()=>NAV.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+function shell(){
+  document.documentElement.lang=lang; document.title=t('title');
+  $('#brand').textContent=t('brand');
+  $('#nav').innerHTML=NAV.map(n=>`<a href="#${n}" class="${route()===n?'on':''}">${t('n_'+n)}</a>`).join('');
+  $('#menuBtn').setAttribute('aria-label',t('menu'));
+  $('#langBtn').textContent=lang==='en'?'తెలుగు':'English';
+  const unread=state.alerts.filter(a=>!a.read).length;
+  $('#badge').textContent=unread>99?'99+':unread; $('#badge').hidden=!unread;
+  $('#bell').setAttribute('aria-label',t('n_alerts'));
+  $('#controls').innerHTML=`<label>${t('pond')} <select data-set="pond" ${isDemo()?'':'disabled'}>${[1,2,3].map(n=>`<option value="${n}" ${state.pond===n?'selected':''}>${t('pondN',{n})}</option>`).join('')}</select></label>${isDemo()?`<label>${t('scenario')} <select data-set="scenario">${Object.keys(SC).map(s=>`<option value="${s}" ${state.scenario===s?'selected':''}>${t('sc_'+s)}</option>`).join('')}</select></label>`:''}`;
+  $('#foot').innerHTML=`<b>${t('final_h')}</b><br>${t('tagline')}`;
+}
+function formVisibility(){ const f=$('#connForm'); if(!f) return; f.querySelectorAll('[data-for]').forEach(l=>l.hidden=l.dataset.for!==f.source.value); }
+function render(){ chartData.clear(); shell(); $('#main').innerHTML=PAGES[route()](); formVisibility(); }
+/* Periodic refresh must not wipe what the user is typing or reading */
+function softRender(){
+  const a=document.activeElement;
+  if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)) return shell();
+  if(['about'].includes(route()) || ($('#connForm')?.dataset.dirty) || ($('#thForm')?.dataset.dirty)) return shell();
+  const y=scrollY, sc=[...document.querySelectorAll('.scroll,.strip')].map(e=>[e.scrollTop,e.scrollLeft]);
+  $('#main').classList.add('still'); render();
+  document.querySelectorAll('.scroll,.strip').forEach((e,i)=>{if(sc[i]){e.scrollTop=sc[i][0];e.scrollLeft=sc[i][1]}}); scrollTo(0,y);
+}
+window.onNewAlert=a=>{
+  const el=document.createElement('div'); el.className='toast '+a.sev; el.textContent=(isDemo()||a.wdemo?'[DEMO] ':'')+alertTitle(a);
+  $('#toasts').append(el); while($('#toasts').children.length>3) $('#toasts').firstChild.remove(); setTimeout(()=>el.remove(),6000);
+  if('Notification'in window&&Notification.permission==='granted'){ try{ new Notification(t('title'),{body:el.textContent}) }catch(e){} }
+};
+
+let timer=null;
+async function start(){
+  clearInterval(timer); resetData(); state.weather=null; render();
+  await poll(); render();
+  loadWeather().then(softRender);
+  timer=setInterval(async()=>{ await poll(); softRender(); }, isDemo()?5000:20000);
+}
+addEventListener('hashchange',()=>{ clearInterval(ui.playing); ui.playing=null; $('#main').classList.remove('still'); $('#nav').classList.remove('open'); render(); scrollTo(0,0); });
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const v=b.dataset.v;
+  switch(b.dataset.act){
+    case 'lang': lang=lang==='en'?'te':'en'; try{localStorage.setItem('wq_lang',lang)}catch(e){} $('#toasts').innerHTML=''; break;
+    case 'menu': $('#nav').classList.toggle('open'); return;
+    case 'range': ui.range=v; break;
+    case 'filter': ui.filter=v; break;
+    case 'read': state.alerts.find(a=>a.id===v).read=true; store.set(alertKey(),state.alerts); break;
+    case 'readall': state.alerts.forEach(a=>a.read=true); store.set(alertKey(),state.alerts); break;
+    case 'clear': if(!confirm(t('confirm_clear'))) return; state.alerts=[]; store.set(alertKey(),[]); break;
+    case 'notify': { let p='denied'; try{p=await Notification.requestPermission()}catch(e){} ui.notifyMsg=p==='granted'?'notify_ok':'notify_no'; break; }
+    case 'threset': state.th=structuredClone(DEFAULT_TH); store.set('th',state.th); active={}; checkAlerts(); $('#thForm').dataset.dirty=''; break;
+    case 'step': ui.step=+v; break;
+    case 'play':
+      if(ui.playing){ clearInterval(ui.playing); ui.playing=null; }
+      else { ui.step=0; ui.playing=setInterval(()=>{ ui.step++; if(ui.step>=8){ui.step=8;clearInterval(ui.playing);ui.playing=null} render(); document.querySelector('.fstep.on')?.scrollIntoView({block:'center',behavior:'smooth'}); },2200); }
+      break;
+    case 'csv': downloadCSV(); return;
+    case 'wref': state.weather=null; render(); await loadWeather(); break;
+    case 'geo':
+      if(!navigator.geolocation){ $('#locMsg').textContent=t('loc_fail'); return; }
+      navigator.geolocation.getCurrentPosition(async p=>{ store.set('loc',{name:`${p.coords.latitude.toFixed(2)}, ${p.coords.longitude.toFixed(2)}`,lat:p.coords.latitude,lon:p.coords.longitude}); await loadWeather(); render(); },()=>{$('#locMsg').textContent=t('loc_fail')});
+      return;
+  }
+  render();
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.set==='pond'){ state.pond=+el.value; store.set('pond',state.pond); el.blur(); start(); }
+  else if(el.dataset.set==='scenario'){ state.scenario=el.value; el.blur(); state.history=demoHistory(); poll().then(()=>loadWeather()).then(render); }
+  else if(el.dataset.ui){ ui[el.dataset.ui]=el.value; el.blur(); render(); }
+  else if(el.name==='source') formVisibility();
+});
+document.addEventListener('input',e=>{ const f=e.target.closest('#connForm,#thForm'); if(f) f.dataset.dirty='1'; });
+document.addEventListener('submit',async e=>{
+  e.preventDefault(); const f=e.target, d=Object.fromEntries(new FormData(f));
+  if(f.id==='connForm'){ Object.assign(state.cfg,d); store.set('cfg',state.cfg); if(!isDemo()) state.scenario='normal'; document.activeElement.blur(); start(); }
+  if(f.id==='testForm'){ ui.test={ph:+d.ph,temp:+d.temp}; render(); }
+  if(f.id==='thForm'){
+    const th={}; let bad=false;
+    PARAMS.forEach(k=>{ th[k]=[0,1,2,3].map(i=>num(d[`${k}_${i}`])); const v=th[k].filter(x=>x!==null); if(v.some((x,i)=>i&&x<v[i-1])) bad=true; });
+    if(bad){ $('#thMsg').textContent=t('th_bad'); return; }
+    state.th=th; store.set('th',th); active={}; checkAlerts(); f.dataset.dirty=''; document.activeElement.blur(); render(); $('#thMsg').textContent='✔ '+t('saved');
+  }
+  if(f.id==='locForm'){
+    try{ const j=await getJSON(`https://geocoding-api.open-meteo.com/v1/search?count=1&name=${encodeURIComponent(d.q)}`); const r=j.results[0];
+      store.set('loc',{name:[r.name,r.admin1].filter(Boolean).join(', '),lat:r.latitude,lon:r.longitude}); document.activeElement.blur(); await loadWeather(); render();
+    }catch(err){ $('#locMsg').textContent=t('loc_fail'); }
+  }
+});
+setInterval(()=>{ loadWeather().then(softRender) }, 15*60e3);
+start();
+</script>
+</body>
+</html>
